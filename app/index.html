@@ -1,0 +1,2203 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Cat Toy Design</title>
+<meta name="description" content="Step-by-step build guide, wiring diagram, ring viewer, sketches, printable parts and shopping kit for a two-tail, motion-triggered peek-a-boo cat toy.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#16332a">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<style>:root{color-scheme:light;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+body{margin:0}
+img{max-width:100%}
+[hidden]{display:none!important}
+
+/* Layout: a maker's bench. Gridded pad in light, cutting mat in dark. One column, sticky tab bar, the toy's five tools as tabs. */
+:root{
+  --paper:#eef3e2; --grid:#d3dfc2; --panel:#f9fbf3; --line:#b4c5a0;
+  --ink:#1c2819; --ink-2:#4a5a44; --accent:#c44a12; --on-accent:#ffffff;
+  --ok:#22713a; --warn:#9a5b00; --warn-bg:#fbeccb; --ok-bg:#dff0d6;
+  --card:#c9a27a; --card-in:#ead5b3; --card-edge:#8a6a45; --dark-part:#3a2a1c;
+  --w-5v:#cf2f2a; --w-gnd:#1c2819; --w-3v3:#b82c88; --w-servo:#d97400; --w-servo2:#7a3fc4; --w-pir:#a58300; --w-swat:#1f8a3c; --w-led:#2466cf;
+  --f-body:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  --f-mono:ui-monospace,"SF Mono","Cascadia Mono","Roboto Mono",Menlo,Consolas,monospace;
+  --s-body:18.5px; --s-label:14.5px; --s-title:25px;
+}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){
+  --paper:#16332a; --grid:#1f4337; --panel:#1c4034; --line:#3d6654;
+  --ink:#ebf3e5; --ink-2:#aac2b0; --accent:#ff8d52; --on-accent:#1b1206;
+  --ok:#7fe09a; --warn:#ffcf70; --warn-bg:#4a3b12; --ok-bg:#1f5236;
+  --w-5v:#ff6b63; --w-gnd:#ebf3e5; --w-3v3:#f58ad0; --w-servo:#ffa640; --w-servo2:#c7a0ff; --w-pir:#ffdb4d; --w-swat:#74e08c; --w-led:#86b6ff;
+  color-scheme:dark } }
+:root[data-theme="dark"]{
+  --paper:#16332a; --grid:#1f4337; --panel:#1c4034; --line:#3d6654;
+  --ink:#ebf3e5; --ink-2:#aac2b0; --accent:#ff8d52; --on-accent:#1b1206;
+  --ok:#7fe09a; --warn:#ffcf70; --warn-bg:#4a3b12; --ok-bg:#1f5236;
+  --w-5v:#ff6b63; --w-gnd:#ebf3e5; --w-3v3:#f58ad0; --w-servo:#ffa640; --w-servo2:#c7a0ff; --w-pir:#ffdb4d; --w-swat:#74e08c; --w-led:#86b6ff;
+  color-scheme:dark }
+
+*{box-sizing:border-box}
+body{background:var(--paper);color:var(--ink);font-family:var(--f-body);font-size:var(--s-body);line-height:1.5;
+  background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:24px 24px}
+.wrap{max-width:760px;margin:0 auto;padding-inline:16px;padding-block:20px 48px;display:flex;flex-direction:column;gap:20px}
+h1,h2,h3{font-family:var(--f-mono);margin:0;text-wrap:balance;letter-spacing:-.01em}
+h1{font-size:30px;line-height:1.1}
+h2{font-size:var(--s-title);line-height:1.2}
+h3{font-size:19px}
+p{margin:0}
+.mono{font-family:var(--f-mono);font-size:var(--s-label)}
+.eyebrow{font-family:var(--f-mono);font-size:var(--s-label);text-transform:uppercase;letter-spacing:.08em;color:var(--ink-2)}
+.top{display:flex;flex-direction:column;gap:8px}
+.top .row{display:flex;flex-wrap:wrap;align-items:baseline;gap:8px 14px}
+.toy{display:inline-flex;align-items:center;gap:8px;border:2px solid var(--ink);background:var(--panel);padding:4px 12px;font-family:var(--f-mono);font-size:var(--s-label)}
+.toy i{width:12px;height:12px;background:var(--accent);display:block;border-radius:50%}
+.lede{color:var(--ink-2);max-width:60ch}
+
+.tabs{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--paper);display:flex;gap:0;border:2px solid var(--ink);margin-inline:-2px}
+.tabs button{flex:1 1 0;min-width:0;font-family:var(--f-mono);font-size:var(--s-label);font-weight:600;padding:12px 2px;background:var(--panel);color:var(--ink);border:0;border-right:1px solid var(--line);cursor:pointer}
+.tabs button:last-child{border-right:0}
+.tabs button[aria-selected="true"]{background:var(--ink);color:var(--paper)}
+button:focus-visible,summary:focus-visible,input:focus-visible,a:focus-visible,pre:focus-visible,.qt:focus-visible,[tabindex]:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+
+section{display:flex;flex-direction:column;gap:16px}
+.panel{background:var(--panel);border:1px solid var(--line);padding:16px}
+.stack{display:flex;flex-direction:column;gap:12px}
+.note{border-left:4px solid var(--warn);background:var(--warn-bg);padding:10px 14px;border-radius:0}
+.note.good{border-left-color:var(--ok);background:var(--ok-bg)}
+
+/* Build */
+.progress{display:flex;align-items:center;gap:12px}
+.bar{flex:1;height:12px;border:2px solid var(--ink);background:var(--panel)}
+.bar i{display:block;height:100%;background:var(--accent);width:0}
+details.step{background:var(--panel);border:1px solid var(--line)}
+details.step[open]{border-color:var(--ink)}
+details.step>summary{list-style:none;display:flex;align-items:center;gap:12px;padding:12px 14px;cursor:pointer}
+details.step>summary::-webkit-details-marker{display:none}
+.num{flex:none;width:34px;height:34px;display:grid;place-items:center;border:2px solid var(--ink);font-family:var(--f-mono);font-weight:700;font-size:var(--s-label)}
+.done .num{background:var(--ok);border-color:var(--ok);color:var(--paper)}
+.st{flex:1;min-width:0;font-weight:600}
+.time{flex:none;font-family:var(--f-mono);font-size:var(--s-label);color:var(--ink-2)}
+.body{padding:4px 14px 16px;display:flex;flex-direction:column;gap:12px}
+.body ol,.body ul{margin:0;padding-left:1.2em;display:flex;flex-direction:column;gap:6px}
+.kv{display:grid;grid-template-columns:5.2em 1fr;gap:4px 10px}
+.kv dt{font-family:var(--f-mono);font-size:var(--s-label);text-transform:uppercase;letter-spacing:.06em;color:var(--ink-2);padding-top:3px}
+.kv dd{margin:0;min-width:0}
+details.hint{border:1px dashed var(--line);padding:8px 12px}
+details.hint summary{cursor:pointer;font-family:var(--f-mono);font-size:var(--s-label)}
+details.hint p{margin-top:6px}
+.rating{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px}
+.rating div{background:var(--panel);border:1px solid var(--line);padding:10px 12px}
+.rating dt{font-family:var(--f-mono);font-size:var(--s-label);color:var(--ink-2)}
+.rating dd{margin:2px 0 0;font-weight:700}
+.dots{letter-spacing:3px;color:var(--accent)}
+.waits:not(.done) .num{border-style:dashed;color:var(--ink-2)}
+.waits:not(.done) .st{color:var(--ink-2)}
+.wbadge{flex:none;font-family:var(--f-mono);font-size:13px;border:1px dashed var(--ink-2);color:var(--ink-2);padding:2px 6px}
+.waitnote{border-left:4px dashed var(--ink-2);padding:8px 12px;color:var(--ink-2)}
+.cheer{font-weight:700;color:var(--ok)}
+.tick{display:flex;align-items:center;gap:10px;font-weight:600}
+.tick input{width:24px;height:24px;accent-color:var(--accent)}
+.btn{font-family:var(--f-mono);font-size:var(--s-label);font-weight:600;padding:10px 14px;border:2px solid var(--ink);background:var(--panel);color:var(--ink);cursor:pointer}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+a{color:var(--accent)}
+
+/* Wiring */
+.diagram{overflow-x:auto;background:var(--panel);border:1px solid var(--line)}
+.diagram svg{display:block;width:100%;min-width:340px;max-width:520px;margin:0 auto;height:auto}
+svg text{font-family:var(--f-body);fill:var(--ink)}
+svg .lbl{font-family:var(--f-mono);font-size:12.5px}
+svg .ttl{font-family:var(--f-mono);font-size:13.5px;font-weight:700}
+svg .box{fill:var(--paper);stroke:var(--ink);stroke-width:1.5}
+svg .pin{fill:var(--panel);stroke:var(--ink);stroke-width:1}
+.net{cursor:pointer}
+.net path{fill:none;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.net circle{stroke:none}
+.net .hit{stroke:transparent;stroke-width:16}
+.dim .net{opacity:.14}
+.dim .net.on{opacity:1}
+.dim .net.on path:not(.hit){stroke-width:4.5}
+.legend{display:flex;flex-wrap:wrap;gap:8px}
+.legend button{display:inline-flex;align-items:center;gap:8px;font-family:var(--f-mono);font-size:var(--s-label);padding:8px 10px;border:1px solid var(--line);background:var(--panel);color:var(--ink);cursor:pointer}
+.legend button[aria-pressed="true"]{border:2px solid var(--ink);padding:7px 9px}
+.legend i{width:18px;height:6px;display:block}
+table{border-collapse:collapse;width:100%}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-family:var(--f-mono);font-size:var(--s-label);text-transform:uppercase;letter-spacing:.06em;color:var(--ink-2);font-weight:600}
+td.n{font-family:var(--f-mono);font-variant-numeric:tabular-nums}
+#cuts td.n{white-space:nowrap}
+.scroll{overflow-x:auto}
+
+/* Box */
+.sliders{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px 20px}
+.sl{display:flex;flex-direction:column;gap:2px}
+.sl label{display:flex;justify-content:space-between;gap:8px;font-family:var(--f-mono);font-size:var(--s-label)}
+.sl output{font-weight:700;font-variant-numeric:tabular-nums}
+input[type=range]{width:100%;accent-color:var(--accent);height:28px}
+.checks{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+.checks li{display:flex;gap:10px;align-items:flex-start}
+.checks b{flex:none;font-family:var(--f-mono);font-size:var(--s-label);padding:1px 7px;border:2px solid currentColor}
+.checks .y b{color:var(--ok)} .checks .n b{color:var(--warn)}
+.rowbtn{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+
+/* Ring */
+.calrow{display:flex;flex-direction:column;gap:8px}
+.calrow+.calrow{border-top:1px solid var(--line);padding-top:14px}
+.calrow label:first-child{font-weight:600}
+.calrow .q{max-width:280px}
+.calrow .q .btn{min-width:3em}
+.calrow input[type=number]{max-width:6em}
+.calrow input[type=number]{flex:1;min-width:0;font-family:var(--f-mono);font-size:var(--s-body);padding:8px 10px;border:1px solid var(--line);background:var(--paper);color:var(--ink);text-align:center}
+.cal{display:flex;flex-direction:column;gap:14px}
+.places{margin:0;padding-left:1.2em;display:flex;flex-direction:column;gap:6px}
+table.prints td a{font-weight:600}
+table.prints td.n{white-space:nowrap;font-size:var(--s-label)}
+table.prints th,table.prints td{padding:8px 6px}
+/* Parts */
+.parts{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:12px}
+.part{background:var(--panel);border:1px solid var(--line);padding:14px;display:flex;flex-direction:column;gap:6px}
+.part .role{font-family:var(--f-mono);font-size:var(--s-label);color:var(--accent);text-transform:uppercase;letter-spacing:.06em}
+.ideas{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
+
+/* Kit */
+.kitgroup{display:flex;flex-direction:column;gap:10px}
+.kit{background:var(--panel);border:1px solid var(--line);padding:12px 14px;display:flex;flex-direction:column;gap:8px}
+.kit .kh{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:4px 12px}
+.kit .kh h3{font-size:18px}
+.kit .st{font-family:var(--f-mono);font-size:var(--s-label);color:var(--ink-2)}
+.kit .st.have{color:var(--ok)}
+.q{display:flex;gap:8px;align-items:stretch}
+.q .qt{flex:1;min-width:0;font-family:var(--f-mono);font-size:var(--s-label);padding:9px 10px;border:1px solid var(--line);background:var(--paper);color:var(--ink);overflow-wrap:anywhere;user-select:all;-webkit-user-select:all}
+.q .btn{flex:none;min-width:6.5em}
+.seg{display:grid;grid-template-columns:repeat(auto-fit,minmax(118px,1fr));gap:6px}
+.seg button{flex:1 1 auto;font-family:var(--f-mono);font-size:13.5px;padding:7px 8px;border:1px solid var(--line);background:var(--paper);color:var(--ink);cursor:pointer}
+.seg button[aria-pressed="true"]{border:2px solid var(--ink);padding:6px 7px;font-weight:700}
+.kit.s-ordered{border-left:4px solid var(--warn)}
+.kit.s-arrived{border-left:4px solid var(--ok)}
+.kit.s-dismissed{opacity:.7}
+.kit.s-dismissed h3{text-decoration:line-through}
+#kit-done .body{gap:10px}
+/* Code */
+pre{margin:0;overflow-x:auto;background:var(--paper);border:1px solid var(--line);padding:12px;font-family:var(--f-mono);font-size:14px;line-height:1.45;max-height:460px}
+.codehead{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px}
+.rules{border-left:4px solid var(--ok);background:var(--ok-bg);padding:12px 16px}
+.rules h3{margin:0 0 6px}
+.rules ul{margin:0;padding-left:1.2em}
+.rules li{margin:4px 0}
+#about details{background:var(--panel);border:1px solid var(--line);padding:10px 14px}
+#about details+details{margin-top:8px}
+#about summary{cursor:pointer;font-weight:600}
+#about p{margin:8px 0 0;overflow-wrap:anywhere}
+footer a{color:inherit}
+footer .links{display:flex;flex-wrap:wrap;gap:6px 14px}
+footer .sentence{gap:6px 8px}
+footer{border-top:2px solid var(--ink);padding-top:14px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;font-family:var(--f-mono);font-size:var(--s-label);color:var(--ink-2)}
+@media (max-width:420px){ h1{font-size:26px} .time{display:none} .kv{grid-template-columns:1fr} }
+</style>
+</head>
+<body>
+
+<div class="wrap">
+  <header class="top">
+    <div class="row"><h1>Cat Toy Design</h1><span class="toy"><i></i><span id="toy-name"></span></span></div>
+    <p class="lede" id="toy-blurb"></p>
+  </header>
+
+  <nav class="tabs" role="tablist" aria-label="Tools for this toy">
+    <button role="tab" id="t-build" data-tab="build" aria-controls="p-build">Build</button>
+    <button role="tab" id="t-wiring" data-tab="wiring" aria-controls="p-wiring">Wiring</button>
+    <button role="tab" id="t-box" data-tab="box" aria-controls="p-box">Box</button>
+    <button role="tab" id="t-parts" data-tab="parts" aria-controls="p-parts">Parts</button>
+    <button role="tab" id="t-code" data-tab="code" aria-controls="p-code">Code</button>
+    <button role="tab" id="t-kit" data-tab="kit" aria-controls="p-kit">Kit</button>
+  </nav>
+
+  <section id="p-build" role="tabpanel" aria-labelledby="t-build">
+    <h2>Your mission: the peek-a-boo box</h2>
+    <dl class="rating" aria-label="Mission rating">
+      <div><dt>Difficulty</dt><dd><span class="dots">●●●●○</span> 3D printing, heat inserts and wiring, one step at a time</dd></div>
+      <div><dt>Time</dt><dd><span class="dots">●●●○○</span> the print time your slicer shows, then about a day of building and tuning</dd></div>
+      <div><dt>Cost</dt><dd><span class="dots">●●○○○</span> see the Kit tab</dd></div>
+      <div><dt>Safety</dt><dd><span class="dots">●●○○○</span> level 2: a hot iron, hot glue and a lithium battery, so young makers build with an adult</dd></div>
+      <div><dt>AI</dt><dd>No AI needed: every step is done by hand</dd></div>
+    </dl>
+    <div class="rules" id="cat-rules">
+      <h3>The cats' rules</h3>
+      <ul>
+        <li>Never chase. The tail peeks and hides, it never follows a cat, and a cat can always walk away.</li>
+        <li>Quiet speed. The arm creeps out and slips back, it never whips.</li>
+        <li>The motion sensor runs the play: a cat near brings the tails out more often and for longer, and after a minute with no cat the box goes back to sleep. It never tracks a cat, and the tails never follow one.</li>
+        <li>Timed sessions: 10 minutes of play, then 25 minutes of rest. The box stops itself.</li>
+        <li>Tails are natural fibre: wool felt, cotton, wool yarn. No plastic fleece, no glitter, no plastic eyes.</li>
+        <li>Feathers only for play you are watching, such as hand mode with the E!nkster 154 in your hand. For nights alone, wool felt tails only.</li>
+        <li>Hand mode ends by itself: after 20 minutes of driving, the box rests 25 minutes.</li>
+        <li>The laser stays a pen in your hand. It never goes inside the box and never runs when nobody is there.</li>
+        <li>Catnip goes in a small cotton bag you can take out, never loose in the box.</li>
+        <li>Every wire, the board and the power bank stay under the cover. A cat only ever meets cardboard and the tails.</li>
+        <li>A tail that frays or loses threads goes in the bin. Cut a new one.</li>
+      </ul>
+    </div>
+    <div class="progress"><div class="bar"><i id="bar"></i></div><span class="mono" id="count"></span></div>
+    <div class="stack" id="steps"></div>
+  </section>
+
+  <section id="p-wiring" role="tabpanel" aria-labelledby="t-wiring" hidden>
+    <h2>Which wire goes where</h2>
+    <p class="lede">Tap a wire, or a name below, to see that one connection alone and why it exists. The board's pins are shown by the name printed next to them, not by their place on the board.</p>
+    <div class="diagram" id="diagram"></div>
+    <div class="legend" id="legend"></div>
+    <div class="panel stack" id="netinfo" aria-live="polite"></div>
+    <div class="scroll"><table id="wiretable"></table></div>
+  </section>
+
+  <section id="p-box" role="tabpanel" aria-labelledby="t-box" hidden>
+    <h2>The ring and its two tails</h2>
+    <p class="lede">The skeleton v20 seen from above, with the top off. 12 o'clock is the head. The slider runs one tail along the slit, the way hand mode does, and hands over to the other tail at 6 o'clock. Sizes are in millimetres.</p>
+    <div class="diagram" id="ringview"></div>
+    <div class="panel stack">
+      <div class="sl"><label for="bx-track">Along the slit, 1 o'clock to 11 o'clock <output id="o-track"></output></label><input type="range" id="bx-track" min="30" max="330" step="1"></div>
+      <p class="mono" id="zone" aria-live="polite"></p>
+      <div class="rowbtn"><button class="btn primary" id="play">Play a peek</button><span id="play-say" aria-live="polite"></span></div>
+    </div>
+    <h3>Your servos' true numbers</h3>
+    <p class="lede">Measured with the bench test, in the step "Find each servo's true number". They go straight into the toy's sketch in the Code tab.</p>
+    <div class="panel cal" id="cal"></div>
+    <h3>Where each tail goes</h3>
+    <div class="scroll"><table id="ringtable"></table></div>
+    <p class="note">Home is deep in the burrow, at 1 o'clock on the right and 11 o'clock on the left, so the whole tail is inside. Up to 2:30 (right) or 9:30 (left) it stays hidden. The peek shows it at the edge of the slit, and out is where a paw can reach it. The sketch never goes past 30 to 175 on the right or 185 to 330 on the left. The servo numbers include your trims.</p>
+  </section>
+
+  <section id="p-parts" role="tabpanel" aria-labelledby="t-parts" hidden>
+    <h2>Four ideas, then the parts</h2>
+    <div class="ideas" id="ideas"></div>
+    <h3>What each part is and what it does here</h3>
+    <div class="parts" id="parts"></div>
+  </section>
+
+  <section id="p-code" role="tabpanel" aria-labelledby="t-code" hidden>
+    <h2>The sketches</h2>
+    <p class="note">These sketches run on the real box, skeleton v20, and two cats have tested it, several rounds. The trims in the toy sketch come from the Box tab.</p>
+    <div class="stack" id="codes"></div>
+  </section>
+
+  <section id="p-kit" role="tabpanel" aria-labelledby="t-kit" hidden>
+    <h2>Shopping kit</h2>
+    <p class="lede">Everything for this toy and for a small workbench at home. Each line has a search term in German, ready to paste into a shop's search box. Mark each item as you go: when it arrives or you drop it, it folds into the list at the bottom.</p>
+    <div id="kit" class="stack"></div>
+  </section>
+
+  <section id="about" aria-label="About this site">
+    <details id="about-app"><summary>About</summary>
+      <p>Cat Toy Design guides one build: the peek-a-boo box, a keyhole-shaped box with a printed PLA skeleton and a cardboard skin, whose two wool felt tails take turns peeking out for your cats, then rest.</p>
+      <p>Everything you tick, and the servo numbers you type in, stay in this browser on this device. The app sends nothing and asks for nothing.</p>
+      <p>No AI needed: every step is done by hand. Open source under the MIT licence.</p>
+    </details>
+    <details id="credits"><summary>Credits</summary>
+      <p>This toy stands on the work of others, all free and open:</p>
+      <ul>
+        <li>Arduino IDE, by Arduino, to write and upload the sketches</li>
+        <li>ESP32 Arduino core, by Espressif, which teaches the IDE to speak to the board</li>
+        <li>ESP32Servo, the library that drives the servos</li>
+        <li>Adafruit NeoPixel, by Adafruit, the library that lights the strip</li>
+        <li>ESP-NOW, by Espressif, the direct radio between the box and the E!nkster 154</li>
+        <li>ek_link.h 1.1.2, the radio link of the E!nkster firmware, copied in as it is</li>
+        <li>TheBumperM@ker, the InvisibleChaos print editor that designed the skeleton v20 and the motion sensor riser</li>
+        <li>Manifold, the open source geometry library that built the printable parts</li>
+        <li>NimBLE-Arduino by h2zero (Apache 2.0), the Bluetooth stack that lets TheCatToyControlCenter talk to the box</li>
+      </ul>
+    </details>
+    <details id="licence"><summary>Licence</summary>
+      <p>Open source under the MIT licence. Copy it, change it, build your own toy with it, and keep this notice with it. The source lives at <a href="https://github.com/letyrantjulien-dot/cattoyinc">github.com/letyrantjulien-dot/cattoyinc</a>.</p>
+      <p>Copyright © 2026 Julien Le Tyrant / InvisibleChaos. Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the "Software"), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions: The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.</p>
+      <p>THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.</p>
+    </details>
+  </section>
+
+  <footer><span>Written by Julien and Claude the AI</span><span class="links sentence"><a href="#about-app" data-open="about-app">About</a><span aria-hidden="true">·</span><a href="https://invisiblechaos.netlify.app/">InvisibleChaos</a><span aria-hidden="true">·</span><a href="https://invisiblechaos.netlify.app/ethos.html">Ethos</a><span aria-hidden="true">·</span><a href="https://invisiblechaos.netlify.app/impressum.html">Impressum</a><span aria-hidden="true">·</span><a href="https://invisiblechaos.netlify.app/datenschutz.html">Datenschutz</a></span><span class="links"><a href="#credits" data-open="credits">Credits</a><a href="#licence" data-open="licence">Licence</a><span>v0.10.0</span></span></footer>
+</div>
+
+<script type="text/plain" id="src-bench">
+// Bench test, v0.8.0. Checks every part one by one, and finds each servo's true number.
+// Open the Serial Monitor at 115200, set it to send "New Line", then type ? and press Enter.
+// Nothing here moves on its own: every move is one you typed.
+
+#include <ESP32Servo.h>
+#include <Adafruit_NeoPixel.h>
+
+// Pins, the same as in the Wiring tab
+const int PIN_LEDS    = 1;
+const int PIN_SWAT    = 2;
+const int PIN_PIR     = 4;
+const int PIN_SERVO_R = 5;   // right tail
+const int PIN_SERVO_L = 6;   // left tail
+
+Servo servoR, servoL;
+Adafruit_NeoPixel leds(8, PIN_LEDS, NEO_GRB + NEO_KHZ800);
+
+int posR = -1, posL = -1;    // the last number sent to each servo, -1 = none yet
+bool right = true;           // which servo the commands move
+volatile bool swatted = false;
+void IRAM_ATTR onSwat() { swatted = true; }
+int lastPir = -1;
+unsigned long quietUntil = 0, swatSaidAt = 0;
+
+// Servo number to arm angle, before any trim (skeleton v20).
+// Arm angles are clock angles seen from above: 0 is 12 o'clock (the head), 90 is 3 o'clock.
+int armFor(bool r, int s) { return r ? 110 - (s - 90) : 250 - (s - 90); }
+
+String clockOf(int deg) {
+  int halfHours = ((((deg % 360) + 360) % 360) + 7) / 15;   // 15 degrees per half hour
+  int h = (halfHours / 2) % 12; if (h == 0) h = 12;
+  return String(h) + ((halfHours % 2) ? ":30" : " o'clock");
+}
+
+void report(bool r) {
+  int p = r ? posR : posL;
+  if (p < 0) { Serial.printf("%s servo: not moved yet\n", r ? "right" : "left"); return; }
+  int a = armFor(r, p);
+  Serial.printf("%s servo at %d  ->  arm about %d degrees, pointing near %s\n", r ? "right" : "left", p, a, clockOf(a).c_str());
+  bool past = r ? (a < 42 || a > 175) : (a < 185 || a > 318);
+  if (past) Serial.println("  careful: once the arms are on, this is past the soft limit. The tail may press on a pillar.");
+}
+
+// Move slowly, one degree at a time, then let go of the servo so it stays quiet
+void go(bool r, int target) {
+  target = constrain(target, 0, 180);
+  Servo &s = r ? servoR : servoL;
+  int &pos = r ? posR : posL;
+  if (!s.attached()) s.attach(r ? PIN_SERVO_R : PIN_SERVO_L, 500, 2400);   // attached once, own channel for good
+  if (pos < 0) { s.write(target); delay(600); }          // first move: its start is unknown
+  else while (pos != target) { pos += (target > pos) ? 1 : -1; s.write(pos); delay(12); }
+  pos = target;
+  delay(200);
+  s.release();   // no more pulses: quiet and soft
+  quietUntil = millis() + 400;   // our own motor shakes the swat sensor: not a swat
+  swatted = false;
+  report(r);
+}
+
+// The light run: Julien's sweep. Left to right for the right tail, right to left for the left.
+void sweep(bool leftToRight) {
+  for (int pass = 0; pass < 2; pass++)
+    for (int k = 0; k < 10; k++) {
+      leds.clear();
+      for (int j = 0; j < 3; j++) {
+        int i = k - j; if (i < 0 || i > 7) continue;
+        int px = leftToRight ? i : 7 - i;
+        leds.setPixelColor(px, leds.Color(0, 40 >> j, 60 >> j));
+      }
+      leds.show();
+      delay(55);
+    }
+  leds.clear(); leds.show();
+}
+
+void help() {
+  Serial.println();
+  Serial.println("Bench test commands, then Enter:");
+  Serial.println("  r or l     choose the right or the left servo (now: " + String(right ? "right" : "left") + ")");
+  Serial.println("  c          both servos to 90: the moment to press the horns on");
+  Serial.println("  + or -     one step on the chosen servo     ++ or --  five steps");
+  Serial.println("  a number   send the chosen servo there, for example 110");
+  Serial.println("  ref        right to 110, or left to 70: the arm should point at 3, or 9, o'clock");
+  Serial.println("  lights     light 0 alone, then the two light runs");
+  Serial.println("  ?          this list, and where each servo is");
+  Serial.println("Wave at the motion sensor or tap the swat sensor at any time: the monitor says so.");
+  report(true); report(false);
+}
+
+void lightsTest() {
+  Serial.println("light 0 alone for 2 seconds: it should be at the end where the wires go in, on the left tail's side");
+  leds.clear(); leds.setPixelColor(0, leds.Color(60, 30, 0)); leds.show(); delay(2000);
+  Serial.println("now the run for the right tail: left to right");
+  sweep(true); delay(400);
+  Serial.println("and the run for the left tail: right to left");
+  sweep(false);
+}
+
+void readSerial() {
+  if (!Serial.available()) return;
+  String c = Serial.readStringUntil('\n'); c.trim(); c.toLowerCase();
+  if (c.length() == 0) return;
+  int &pos = right ? posR : posL;
+  int from = pos < 0 ? 90 : pos;
+  if (c == "?") help();
+  else if (c == "r") { right = true;  Serial.println("now moving the right servo (GP5)"); report(true); }
+  else if (c == "l") { right = false; Serial.println("now moving the left servo (GP6)"); report(false); }
+  else if (c == "c") { go(true, 90); go(false, 90); Serial.println("both at 90: press each horn on now, right arm toward about 4 o'clock, left toward about 8"); }
+  else if (c == "+")  go(right, from + 1);
+  else if (c == "-")  go(right, from - 1);
+  else if (c == "++") go(right, from + 5);
+  else if (c == "--") go(right, from - 5);
+  else if (c == "ref") {
+    go(right, right ? 110 : 70);
+    Serial.printf("if the arm does not point exactly at %s o'clock, nudge it with + and -. Then note the number for the Box tab.\n", right ? "3" : "9");
+    Serial.println("check: + should turn the tip toward the head (12 o'clock). If it goes toward 6, tick 'reversed' in the Box tab.");
+  }
+  else if (c == "lights") lightsTest();
+  else if (isDigit(c[0])) go(right, c.toInt());
+  else Serial.println("not a command I know. Type ? for the list.");
+}
+
+void setup() {
+  Serial.begin(115200);
+  delay(1500);
+  pinMode(PIN_PIR, INPUT);
+  pinMode(PIN_SWAT, INPUT);
+  attachInterrupt(digitalPinToInterrupt(PIN_SWAT), onSwat, CHANGE);
+  servoR.setPeriodHertz(50);
+  servoL.setPeriodHertz(50);
+  leds.begin(); leds.setBrightness(25); leds.clear(); leds.show();
+  Serial.println("bench test v0.8.0. The motion sensor needs about a minute after power-on before it makes sense.");
+  help();
+}
+
+void loop() {
+  readSerial();
+  int pir = digitalRead(PIN_PIR);
+  if (pir != lastPir) {
+    if (lastPir >= 0) Serial.println(pir ? "motion: yes" : "motion: no");
+    lastPir = pir;
+  }
+  if (swatted) {
+    swatted = false;
+    if ((long)(millis() - quietUntil) >= 0 && millis() - swatSaidAt > 300) { Serial.println("swat!"); swatSaidAt = millis(); }
+  }
+  delay(10);
+}
+</script>
+<script type="text/plain" id="src-toy">
+// Two-tail peek-a-boo box, v0.9.1, for the printed skeleton v20.
+// Two servos, one tail each. They take turns: one tail plays, then the other, so the cat goes round the ring.
+// Three ways to play: on its own (the motion sensor runs it), with an E!nkster 154 (ek_link.h 1.1.2, second tab),
+// and from TheCatToyControlCenter over Bluetooth (cat toy link v1), which also changes every setting.
+// Needs the libraries ESP32Servo, Adafruit NeoPixel and NimBLE-Arduino.
+// No 154 yet? Open the Serial Monitor at 115200 and type "test": you drive it with l, r, w, h and s.
+
+#include <WiFi.h>
+#include <esp_wifi.h>
+#include <esp_now.h>
+#include <Preferences.h>
+#include <ESP32Servo.h>
+#include <Adafruit_NeoPixel.h>
+#include <NimBLEDevice.h>
+#include "ek_link.h"
+
+const char *FW_VERSION = "0.9.1";
+
+// What the radio hands over, queued for the loop
+struct RxItem { uint8_t mac[6]; uint8_t len; uint8_t data[EK_LINK_PAIR_LEN]; bool typed; };
+
+// Pins, the same as in the Wiring tab
+const int PIN_LEDS    = 1;
+const int PIN_SWAT    = 2;
+const int PIN_PIR     = 4;
+const int PIN_SERVO_R = 5;   // right tail
+const int PIN_SERVO_L = 6;   // left tail
+const int PIN_BOOT    = 0;   // BOOT: a short press lets a new phone in for 2 minutes, 5 s pairs a 154, 10 s forgets them all
+
+// From the Box tab, measured with the bench test. They are the defaults; the app can change them.
+const int TRIM_R = __TRIM_R__;
+const int TRIM_L = __TRIM_L__;
+const int DIR_R  = __DIR_R__;    // 1, or -1 if a bigger number turns this tail toward 6 o'clock
+const int DIR_L  = __DIR_L__;
+
+// ---------------------------------------------------------------- the settings
+// Every number the box plays by. Julien, 14.11: all of them can be changed from TheCatToyControlCenter.
+// The box keeps each one inside its range, and refuses a set that cannot work (a burrow past the out zone, say).
+// Arm angles, as on a clock seen from above: 0 is 12 o'clock (the head), 90 is 3 o'clock.
+int cNear = 15, cNoCat = 60;                                   // s: motion this recent means a cat is near; none this long, sleep
+int cPnMin = 1500, cPnMax = 5000, cPqMin = 8000, cPqMax = 20000; // ms: pause between turns, cat near / nothing moving
+int cTwitch = 15, cMvMin = 3, cMvMax = 6, cExMin = 2, cExMax = 5; // twitch size; moves per turn; extra moves with a cat near
+int cVPeek = 14, cVOut = 10, cVSlide = 8, cVHome = 3, cVHand = 6; // ms per degree: creep to the peek, come out, slide, go home, app drive
+int cSess = 10, cRest = 25, cHand = 20, cSettle = 60, cHStep = 8; // min of play, min of rest, min of hand mode; s; deg per 154 press
+int cBright = 25, cLStep = 55, cLights = 1;                     // light bar: brightness 0-255, ms per step, on or off
+int cRHome = 30, cRPLo = 78, cRPHi = 88, cROLo = 90, cROHi = 175, cRTrim = TRIM_R, cRDir = DIR_R;     // right tail
+int cLHome = 330, cLPLo = 272, cLPHi = 282, cLOLo = 185, cLOHi = 270, cLTrim = TRIM_L, cLDir = DIR_L; // left tail
+
+struct Setting { const char *key; int *v; int lo, hi, def; };
+Setting SETTINGS[] = {
+  {"near", &cNear, 3, 120, 15},       {"nocat", &cNoCat, 10, 900, 60},
+  {"pnmin", &cPnMin, 200, 60000, 1500}, {"pnmax", &cPnMax, 200, 60000, 5000},
+  {"pqmin", &cPqMin, 500, 300000, 8000}, {"pqmax", &cPqMax, 500, 300000, 20000},
+  {"twitch", &cTwitch, 0, 45, 15},    {"mvmin", &cMvMin, 0, 20, 3},     {"mvmax", &cMvMax, 0, 30, 6},
+  {"exmin", &cExMin, 0, 20, 2},       {"exmax", &cExMax, 0, 20, 5},
+  {"vpeek", &cVPeek, 1, 40, 14},      {"vout", &cVOut, 1, 40, 10},      {"vslide", &cVSlide, 1, 40, 8}, {"vhome", &cVHome, 1, 40, 3},
+  {"vhand", &cVHand, 1, 40, 6},
+  {"sess", &cSess, 1, 120, 10},       {"rest", &cRest, 0, 240, 25},     {"hand", &cHand, 1, 120, 20},
+  {"settle", &cSettle, 0, 120, 60},   {"hstep", &cHStep, 1, 30, 8},
+  {"bright", &cBright, 0, 255, 25},   {"lstep", &cLStep, 20, 300, 55},  {"lights", &cLights, 0, 1, 1},
+  {"rhome", &cRHome, 0, 180, 30},     {"rplo", &cRPLo, 0, 180, 78},     {"rphi", &cRPHi, 0, 180, 88},
+  {"rolo", &cROLo, 0, 180, 90},       {"rohi", &cROHi, 0, 180, 175},    {"rtrim", &cRTrim, -90, 90, TRIM_R}, {"rdir", &cRDir, -1, 1, DIR_R},
+  {"lhome", &cLHome, 180, 360, 330},  {"lplo", &cLPLo, 180, 360, 272},  {"lphi", &cLPHi, 180, 360, 282},
+  {"lolo", &cLOLo, 180, 360, 185},    {"lohi", &cLOHi, 180, 360, 270},  {"ltrim", &cLTrim, -90, 90, TRIM_L}, {"ldir", &cLDir, -1, 1, DIR_L},
+};
+const int N_SETTINGS = sizeof(SETTINGS) / sizeof(SETTINGS[0]);
+
+// (Macros, not functions: the Arduino tool writes function prototypes above the first function it meets.)
+#define NEAR_MS()    (cNear * 1000UL)
+#define NOCAT_MS()   (cNoCat * 1000UL)
+#define SESSION_MS() (cSess * 60000UL)
+#define REST_MS()    (cRest * 60000UL)
+#define HAND_MS()    (cHand * 60000UL)
+
+// Julien's ruling of 15.10, choice A: a box waiting for a cat does not answer the 154.
+// A wave in front of the motion sensor wakes it, then the 154 can take over. (The app always gets an answer.)
+const bool HEAR_WHILE_WAITING = false;
+
+struct Tail {
+  const char *name;
+  int pin, middle;         // servo pin; the arm angle when the servo sits at 90
+  int home, lo, hi;        // burrow, and the limits
+  int peekLo, peekHi;      // just past the hidden zone: the tail shows at the edge of the slit
+  int outLo, outHi;        // out where a paw can reach it
+  int trim, dir;
+  int arm;                 // where the arm is now
+  bool leftToRight;        // which way the lights run while this tail plays
+  Servo *servo;
+};
+Servo servoR, servoL;
+Tail R = {"right", PIN_SERVO_R, 110,  30,  30, 175,  78,  88,  90, 175, TRIM_R, DIR_R,  30, true,  &servoR};
+Tail L = {"left",  PIN_SERVO_L, 250, 330, 185, 330, 272, 282, 185, 270, TRIM_L, DIR_L, 330, false, &servoL};
+
+Adafruit_NeoPixel leds(8, PIN_LEDS, NEO_GRB + NEO_KHZ800);
+Preferences prefs, cfgPrefs;
+
+enum Own { WAITING, PLAYING, RESTING };
+Own own = WAITING, ownBeforeHand = WAITING;
+unsigned long ownSince = 0, nextPeekAt = 0, settleUntil = 0;
+unsigned long lastMotionAt = 0, playedMs = 0;   // playedMs: play since the last rest
+bool nextRight = true;   // the tails take turns
+bool abortTurn = false;  // a command from the app cuts the current turn short
+
+volatile bool swatted = false;
+void IRAM_ATTR onSwat() { swatted = true; }
+
+// Hand mode and its budget: a person drives one tail, from a 154 or from the app
+bool hand = false, handFromApp = false;
+Tail *active = nullptr;   // the tail that is out in hand mode, or none
+unsigned long handTick = 0, lastHandEnd = 0, lockUntil = 0, swatHoldUntil = 0, lastAppAt = 0;
+unsigned long budgetMs = 20UL * 60000UL;
+bool locked = false, everHand = false;
+int appTarget = -1;       // where the app wants the tail, on the track from 1 o'clock round to 11
+Tail *heldTail = nullptr;  // the tail the app is driving, held powered between steps
+unsigned long driveNext = 0, driveStillSince = 0, driveQuietUntil = 0;
+
+// Pairing with a 154
+bool paired = false, windowOpen = false;
+unsigned long windowUntil = 0;
+uint8_t peerMac[6], peerKey[EK_LINK_KEY_LEN];
+
+QueueHandle_t rxQueue;
+EkLinkSeq radioSeq, typedSeq;
+EkLinkWatch watch;
+
+// The serial test: a pretend 154
+bool testOn = false;
+uint16_t typedSeqNo = 0;
+unsigned long lastTypedBeat = 0;
+
+// What the box last said, for the app's status line
+String lastMsg = "";
+unsigned long msgAt = 0;
+void say(const String &s) { lastMsg = s; msgAt = millis(); Serial.println(s); }
+
+bool pump();
+bool waitOrStop(unsigned long ms);
+
+// ---------------------------------------------------------------- small helpers
+// The light run (Julien, 12.11): it keeps cycling while a tail plays, left to right for the right tail,
+// right to left for the left one, and stops on a swat, at rest, or once the tail is home.
+int lightDir = 0, lightK = 0;            // 1: left to right, -1: right to left, 0: off
+unsigned long lightNext = 0;
+void lightsOff() { lightDir = 0; leds.clear(); leds.show(); }
+void lightTick() {
+  if (!lightDir || (long)(millis() - lightNext) < 0) return;
+  lightNext = millis() + cLStep;
+  leds.clear();
+  for (int j = 0; j < 3; j++) {
+    int i = lightK - j; if (i < 0 || i > 7) continue;
+    int px = lightDir > 0 ? i : 7 - i;   // light 0 is the west end, the left tail's side
+    leds.setPixelColor(px, leds.Color(0, 40 >> j, 60 >> j));
+  }
+  leds.show();
+  lightK = (lightK + 1) % 10;            // 8 lights plus 2 steps for the trail to leave the bar
+}
+void lightsRun(const Tail &t) { if (!cLights) return; lightDir = t.leftToRight ? 1 : -1; lightK = 0; lightNext = 0; }
+bool after(unsigned long t) { return (long)(millis() - t) >= 0; }
+
+int servoFor(const Tail &t, int armAngle) {
+  return constrain(90 + t.dir * (t.middle - armAngle) + t.trim, 0, 180);
+}
+bool isHome(const Tail &t) { return t.arm == t.home; }
+
+// Move one degree at a time. A bigger stepDelay is a slower, sneakier move.
+// The servo is let go 150 ms after the move: a paw in the way only ever meets a weak, short push.
+void moveTail(Tail &t, int target, int stepDelay) {
+  target = constrain(target, t.lo, t.hi);
+  t.servo->write(servoFor(t, t.arm));
+  while (t.arm != target) {
+    t.arm += (target > t.arm) ? 1 : -1;
+    t.servo->write(servoFor(t, t.arm));
+    delay(stepDelay);
+    lightTick();
+  }
+  for (int k = 0; k < 15; k++) { delay(10); lightTick(); }
+  t.servo->release();   // no more pulses: the servo goes quiet and soft. Each servo keeps its own channel.
+  swatted = false;      // our own motor shook the saddle, that was not a cat
+}
+
+uint8_t mode() {
+  if (windowOpen) return EK_LINK_MODE_PAIRING;
+  if (hand) return EK_LINK_MODE_HAND;
+  if (own == PLAYING) return EK_LINK_MODE_PLAYING;
+  if (own == RESTING) return EK_LINK_MODE_RESTING;
+  return EK_LINK_MODE_WAITING;
+}
+uint8_t minutesUp(unsigned long ms) { return (uint8_t)min(255UL, (ms + 59999UL) / 60000UL); }
+
+void setOwn(Own s, const char *why) {
+  if (own == PLAYING && s != PLAYING) playedMs += millis() - ownSince;   // count the play toward the session
+  if (s == RESTING) playedMs = 0;                                        // a rest wipes the slate
+  own = s; ownSince = millis();
+  if (s == PLAYING) nextPeekAt = millis();
+  lightsOff();
+  say(why);
+}
+
+// ---------------------------------------------------------------- settings: check, apply, save
+const char *checkSettings() {
+  if (!(cRHome < cRPLo && cRPLo <= cRPHi && cRPHi < cROLo && cROLo <= cROHi)) return "right tail: burrow, peek and out must follow each other";
+  if (!(cLOLo <= cLOHi && cLOHi < cLPLo && cLPLo <= cLPHi && cLPHi < cLHome)) return "left tail: out, peek and burrow must follow each other";
+  if (cPnMin > cPnMax || cPqMin > cPqMax) return "a pause's shortest is longer than its longest";
+  if (cMvMin > cMvMax || cExMin > cExMax) return "a number of moves has its smallest above its largest";
+  if (cRDir == 0 || cLDir == 0) return "a direction is 1 or -1";
+  return nullptr;
+}
+
+void applySettings() {
+  R.home = R.lo = cRHome; R.hi = cROHi; R.peekLo = cRPLo; R.peekHi = cRPHi; R.outLo = cROLo; R.outHi = cROHi;
+  R.trim = cRTrim; R.dir = cRDir;
+  L.home = L.hi = cLHome; L.lo = cLOLo; L.peekLo = cLPLo; L.peekHi = cLPHi; L.outLo = cLOLo; L.outHi = cLOHi;
+  L.trim = cLTrim; L.dir = cLDir;
+  R.arm = constrain(R.arm, R.lo, R.hi); L.arm = constrain(L.arm, L.lo, L.hi);
+  leds.setBrightness(cBright);
+  if (!cLights) lightsOff();
+  if (!hand && budgetMs > HAND_MS()) budgetMs = HAND_MS();
+}
+
+void loadSettings() {
+  cfgPrefs.begin("cattoycfg", false);
+  for (int i = 0; i < N_SETTINGS; i++) *SETTINGS[i].v = cfgPrefs.getInt(SETTINGS[i].key, SETTINGS[i].def);
+  if (checkSettings()) {   // a saved set that no longer fits: back to the defaults
+    for (int i = 0; i < N_SETTINGS; i++) *SETTINGS[i].v = SETTINGS[i].def;
+    cfgPrefs.clear();
+  }
+  applySettings();
+}
+
+String settingsText() {
+  String s;
+  for (int i = 0; i < N_SETTINGS; i++) { if (i) s += ';'; s += SETTINGS[i].key; s += '='; s += *SETTINGS[i].v; }
+  return s;
+}
+
+// One "key=value". Returns nullptr, or why it was refused (nothing changed then).
+const char *setSetting(const String &key, long val) {
+  for (int i = 0; i < N_SETTINGS; i++) {
+    if (key != SETTINGS[i].key) continue;
+    if (val < SETTINGS[i].lo || val > SETTINGS[i].hi) return "outside its range";
+    int old = *SETTINGS[i].v;
+    *SETTINGS[i].v = (int)val;
+    const char *why = checkSettings();
+    if (why) { *SETTINGS[i].v = old; return why; }
+    cfgPrefs.putInt(SETTINGS[i].key, (int)val);
+    return nullptr;
+  }
+  return "unknown setting";
+}
+
+void settingsToDefaults() {
+  for (int i = 0; i < N_SETTINGS; i++) *SETTINGS[i].v = SETTINGS[i].def;
+  cfgPrefs.clear();
+  applySettings();
+}
+
+// ---------------------------------------------------------------- radio
+void queueItem(const uint8_t *mac, const uint8_t *data, int len, bool typed) {
+  if (len <= 0 || len > EK_LINK_PAIR_LEN) return;
+  RxItem it;
+  memcpy(it.mac, mac, 6); it.len = len; memcpy(it.data, data, len); it.typed = typed;
+  xQueueSend(rxQueue, &it, 0);
+}
+#if defined(ESP_ARDUINO_VERSION_MAJOR) && ESP_ARDUINO_VERSION_MAJOR >= 3
+void onRecv(const esp_now_recv_info_t *info, const uint8_t *data, int len) { queueItem(info->src_addr, data, len, false); }
+#else
+void onRecv(const uint8_t *mac, const uint8_t *data, int len) { queueItem(mac, data, len, false); }
+#endif
+
+bool setPeer(const uint8_t *mac, bool encrypt, const uint8_t *key) {
+  esp_now_peer_info_t p = {};
+  memcpy(p.peer_addr, mac, 6);
+  p.channel = EK_LINK_CHANNEL;
+  p.ifidx = WIFI_IF_STA;
+  p.encrypt = encrypt;
+  if (encrypt) memcpy(p.lmk, key, EK_LINK_KEY_LEN);
+  if (esp_now_is_peer_exist(mac)) return esp_now_mod_peer(&p) == ESP_OK;
+  return esp_now_add_peer(&p) == ESP_OK;
+}
+
+void answer(const RxItem &it, uint16_t seq, uint8_t code, bool quiet) {
+  EkLinkPacket p;
+  p.type = EK_LINK_ANSWER; p.seq = seq; p.arg = code; p.mode = mode();
+  if (code == EK_LINK_SESSION_OVER) p.minutes = minutesUp(lockUntil - millis());
+  else p.minutes = minutesUp(budgetMs);
+  if (it.typed) {
+    if (!quiet || code != EK_LINK_OK) {
+      Serial.printf("  box answers: %s, mode %s, %u min\n", ekLinkCodeText(code), ekLinkModeText(p.mode), p.minutes);
+    }
+    return;
+  }
+  uint8_t buf[EK_LINK_LEN];
+  ekLinkEncode(p, buf, sizeof buf);
+  bool known = esp_now_is_peer_exist(it.mac);
+  if (!known) setPeer(it.mac, false, nullptr);   // a stranger hears "not paired" once
+  esp_now_send(it.mac, buf, EK_LINK_LEN);
+  if (!known) { delay(20); esp_now_del_peer(it.mac); }
+}
+
+void openWindow() {
+  windowOpen = true; windowUntil = millis() + EK_LINK_PAIR_WINDOW_S * 1000UL;
+  leds.fill(leds.Color(30, 0, 40)); leds.show();
+  Serial.println("pairing window open for 30 seconds: start the cat toy mode on the 154");
+}
+void closeWindow(const char *say) { windowOpen = false; lightsOff(); Serial.println(say); }
+
+void forgetPeer() {
+  if (paired && esp_now_is_peer_exist(peerMac)) esp_now_del_peer(peerMac);
+  paired = false;
+  prefs.remove("peer"); prefs.remove("key");
+  Serial.println("pairing cleared: the box forgot its 154");
+}
+
+void pairWith(const RxItem &it, uint16_t seq) {
+  uint8_t key[EK_LINK_KEY_LEN];
+  for (int i = 0; i < EK_LINK_KEY_LEN; i += 4) { uint32_t r = esp_random(); memcpy(key + i, &r, 4); }
+  if (paired && memcmp(peerMac, it.mac, 6) != 0 && esp_now_is_peer_exist(peerMac)) esp_now_del_peer(peerMac);
+  // The key crosses the air once, in the clear, inside the window (Julien, 15.10).
+  // So the answer goes out unencrypted, and only then does the pair switch to its key.
+  setPeer(it.mac, false, nullptr);
+  uint8_t buf[EK_LINK_PAIR_LEN];
+  ekLinkEncodeHelloBack(seq, key, buf, sizeof buf);
+  esp_now_send(it.mac, buf, EK_LINK_PAIR_LEN);
+  delay(50);
+  setPeer(it.mac, true, key);
+  memcpy(peerMac, it.mac, 6); memcpy(peerKey, key, EK_LINK_KEY_LEN); paired = true;
+  prefs.putBytes("peer", peerMac, 6); prefs.putBytes("key", peerKey, EK_LINK_KEY_LEN);
+  radioSeq.reset();
+  closeWindow("paired with a 154");
+}
+
+// ---------------------------------------------------------------- Bluetooth: cat toy link v1
+// TheCatToyControlCenter talks to the box over Bluetooth Low Energy. The protocol page is cat-toy-link-v1.
+// Every cat toy uses the same service; the "who am I" record tells the app which control panel to open.
+#define CT_SERVICE  "6f0a0001-8c3d-4b6e-9a51-1c2d3e4f5a6b"
+#define CT_INFO     "6f0a0002-8c3d-4b6e-9a51-1c2d3e4f5a6b"   // read: who am I
+#define CT_STATUS   "6f0a0003-8c3d-4b6e-9a51-1c2d3e4f5a6b"   // read and notify: what the box is doing
+#define CT_COMMAND  "6f0a0004-8c3d-4b6e-9a51-1c2d3e4f5a6b"   // write: what to do
+#define CT_SETTINGS "6f0a0005-8c3d-4b6e-9a51-1c2d3e4f5a6b"   // read and write: key=value;key=value
+const char *BLE_NAME = "CatToy-PeekABoo";
+const char *INFO_JSON = "{\"link\":1,\"type\":\"twotail-peekaboo\",\"name\":\"Peek-a-boo box\",\"fw\":\"0.9.1\",\"parts\":2}";
+const unsigned long PHONE_WINDOW_MS = 2UL * 60000UL;   // a new phone gets in for 2 minutes after power-on or a short BOOT press
+
+NimBLECharacteristic *chInfo, *chStatus, *chCmd, *chSet;
+struct BleLine { char s[240]; bool settings; };
+QueueHandle_t bleQueue;
+volatile bool bleConnected = false, bleTrusted = false;
+unsigned long phoneWindowUntil = 0, lastStatusAt = 0;
+String lastStatus = "";
+
+bool phoneWindowOpen() { return !after(phoneWindowUntil); }
+
+// The phones this box trusts: their Bluetooth identity addresses, kept on the box
+String trustedPhones() { return prefs.getString("phones", ""); }
+bool isTrusted(const String &id) { return ("," + trustedPhones() + ",").indexOf("," + id + ",") >= 0; }
+void trustPhone(const String &id) {
+  String t = trustedPhones();
+  int n = 0; for (char ch : t) if (ch == ',') n++;
+  if (t.length() && n >= 2) t = t.substring(t.indexOf(',') + 1);   // keep the last three
+  prefs.putString("phones", t.length() ? t + "," + id : id);
+}
+void forgetPhones() {
+  prefs.remove("phones");
+  NimBLEDevice::deleteAllBonds();
+  say("the box forgot every phone");
+}
+
+class ServerCb : public NimBLEServerCallbacks {
+  void onConnect(NimBLEServer *s, NimBLEConnInfo &ci) override { bleConnected = true; bleTrusted = false; }
+  void onDisconnect(NimBLEServer *s, NimBLEConnInfo &ci, int reason) override {
+    bleConnected = false; bleTrusted = false;
+    NimBLEDevice::startAdvertising();
+  }
+  void onAuthenticationComplete(NimBLEConnInfo &ci) override {
+    if (!ci.isEncrypted()) { NimBLEDevice::getServer()->disconnect(ci.getConnHandle()); return; }
+    String id = String(ci.getIdAddress().toString().c_str());
+    if (isTrusted(id)) { bleTrusted = true; return; }
+    if (phoneWindowOpen()) { trustPhone(id); bleTrusted = true; return; }
+    // A phone the box does not know, outside the window: no entry.
+    NimBLEDevice::deleteBond(ci.getIdAddress());
+    NimBLEDevice::getServer()->disconnect(ci.getConnHandle());
+  }
+};
+class WriteCb : public NimBLECharacteristicCallbacks {
+  void onWrite(NimBLECharacteristic *c, NimBLEConnInfo &ci) override {
+    BleLine l;
+    NimBLEAttValue v = c->getValue();
+    size_t n = v.length() < sizeof(l.s) - 1 ? v.length() : sizeof(l.s) - 1;
+    memcpy(l.s, v.data(), n); l.s[n] = 0;
+    l.settings = (c == chSet);
+    xQueueSend(bleQueue, &l, 0);   // handled in the loop, never in the radio's own task
+  }
+};
+ServerCb serverCb;
+WriteCb writeCb;
+
+void startBle() {
+  bleQueue = xQueueCreate(12, sizeof(BleLine));
+  NimBLEDevice::init(BLE_NAME);
+  NimBLEDevice::setSecurityAuth(true, false, true);          // bond, no passkey, secure connections
+  NimBLEDevice::setSecurityIOCap(BLE_HS_IO_NO_INPUT_OUTPUT);
+  NimBLEServer *srv = NimBLEDevice::createServer();
+  srv->setCallbacks(&serverCb);
+  NimBLEService *svc = srv->createService(CT_SERVICE);
+  chInfo = svc->createCharacteristic(CT_INFO, NIMBLE_PROPERTY::READ);
+  chStatus = svc->createCharacteristic(CT_STATUS, NIMBLE_PROPERTY::READ | NIMBLE_PROPERTY::READ_ENC | NIMBLE_PROPERTY::NOTIFY);
+  chCmd = svc->createCharacteristic(CT_COMMAND, NIMBLE_PROPERTY::WRITE | NIMBLE_PROPERTY::WRITE_ENC);
+  chSet = svc->createCharacteristic(CT_SETTINGS, NIMBLE_PROPERTY::READ | NIMBLE_PROPERTY::READ_ENC |
+                                                 NIMBLE_PROPERTY::WRITE | NIMBLE_PROPERTY::WRITE_ENC);
+  chInfo->setValue(INFO_JSON);
+  chStatus->setValue("{}");
+  chSet->setValue(settingsText().c_str());
+  chCmd->setCallbacks(&writeCb);
+  chSet->setCallbacks(&writeCb);
+  svc->start();
+  NimBLEAdvertising *adv = NimBLEDevice::getAdvertising();
+  adv->addServiceUUID(CT_SERVICE);
+  NimBLEAdvertisementData scan;
+  scan.setName(BLE_NAME);
+  adv->setScanResponseData(scan);
+  adv->enableScanResponse(true);
+  adv->start();
+  phoneWindowUntil = millis() + PHONE_WINDOW_MS;
+}
+
+const char *modeWord() {
+  if (windowOpen) return "pairing";
+  if (hand) return "hand";
+  if (own == PLAYING) return "playing";
+  if (own == RESTING) return "resting";
+  return "waiting";
+}
+
+String statusJson() {
+  unsigned long now = millis();
+  unsigned long played = playedMs + (own == PLAYING ? now - ownSince : 0);
+  long restLeft = 0;
+  if (own == RESTING) restLeft = locked ? (long)(lockUntil - now) : (long)(REST_MS() - (now - ownSince));
+  if (restLeft < 0) restLeft = 0;
+  bool catIsNear = lastMotionAt && now - lastMotionAt < NEAR_MS();
+  String s = "{\"m\":\""; s += modeWord(); s += "\"";
+  s += ",\"t\":\""; s += active == &R ? "R" : (active == &L ? "L" : ""); s += "\"";
+  s += ",\"ar\":"; s += R.arm; s += ",\"al\":"; s += L.arm;
+  s += ",\"cat\":"; s += catIsNear ? 1 : 0;
+  s += ",\"pl\":"; s += played / 1000; s += ",\"se\":"; s += SESSION_MS() / 1000;
+  s += ",\"hb\":"; s += budgetMs / 1000; s += ",\"lk\":"; s += locked ? 1 : 0;
+  s += ",\"rs\":"; s += restLeft / 1000;
+  s += ",\"sw\":"; s += after(swatHoldUntil) ? 0 : 1;
+  s += ",\"st\":"; s += after(settleUntil) ? 0 : (settleUntil - now) / 1000;
+  s += ",\"pw\":"; s += phoneWindowOpen() ? 1 : 0;
+  if (now - msgAt < 4000 && lastMsg.length()) { String m = lastMsg; m.replace("\"", "'"); s += ",\"msg\":\""; s += m; s += "\""; }
+  s += "}";
+  return s;
+}
+
+void bleTick() {
+  if (!bleConnected || !bleTrusted) return;
+  unsigned long now = millis();
+  if (now - lastStatusAt < 300) return;
+  String s = statusJson();
+  if (s == lastStatus && now - lastStatusAt < 1000) return;   // changes go out at once, the rest once a second
+  lastStatus = s; lastStatusAt = now;
+  chStatus->setValue(s.c_str());
+  chStatus->notify();
+}
+
+void startHand(bool fromApp);
+void endHand(bool budgetUsed, const char *why);
+void hideActive(int stepDelay);
+void handWiggle();
+
+void handleSettingsLine(String line) {
+  String refused = "";
+  int changed = 0;
+  while (line.length()) {
+    int semi = line.indexOf(';');
+    String part = semi < 0 ? line : line.substring(0, semi);
+    line = semi < 0 ? "" : line.substring(semi + 1);
+    int eq = part.indexOf('=');
+    if (eq < 1) continue;
+    String key = part.substring(0, eq); key.trim();
+    const char *why = setSetting(key, part.substring(eq + 1).toInt());
+    if (why) refused += (refused.length() ? ", " : "") + key + ": " + why; else changed++;
+  }
+  applySettings();
+  chSet->setValue(settingsText().c_str());
+  if (refused.length()) say("not saved, " + refused);
+  else say(String(changed) + (changed == 1 ? " setting saved" : " settings saved"));
+}
+
+void handleCommand(String line) {
+  line.trim();
+  int sp = line.indexOf(' ');
+  String word = sp < 0 ? line : line.substring(0, sp);
+  long arg = sp < 0 ? 0 : line.substring(sp + 1).toInt();
+  lastAppAt = millis();
+  if (word == "beat") return;
+  if (word == "go" || word == "wiggle") {
+    if (locked || budgetMs == 0) { say("hand mode is resting"); return; }
+    if (!after(swatHoldUntil)) { say("hidden: a swat"); return; }
+    startHand(true);
+    if (word == "go") appTarget = constrain((int)arg, R.lo, L.hi);
+    else handWiggle();
+    return;
+  }
+  if (word == "hide") { if (hand) hideActive(cVHome); else { moveTail(R, R.home, cVHome); moveTail(L, L.home, cVHome); } return; }
+  if (word == "stop" || word == "play" || word == "sleep" || word == "rest" || word == "defaults") abortTurn = true;
+  if (word == "stop") {
+    if (hand) endHand(false, "stop from the app, the tails hide");
+    moveTail(R, R.home, cVHome); moveTail(L, L.home, cVHome);
+    if (own == PLAYING) setOwn(WAITING, "stopped from the app, sleeping");
+    return;
+  }
+  if (word == "play")  { if (hand) endHand(false, "hand mode ends"); lastMotionAt = millis(); setOwn(PLAYING, "play started from the app"); return; }
+  if (word == "sleep") { if (hand) endHand(false, "hand mode ends"); moveTail(R, R.home, cVHome); moveTail(L, L.home, cVHome); setOwn(WAITING, "sleeping, from the app"); return; }
+  if (word == "rest")  { if (hand) endHand(false, "hand mode ends"); setOwn(RESTING, "resting, from the app"); return; }
+  if (word == "defaults") { settingsToDefaults(); chSet->setValue(settingsText().c_str()); say("every setting back to its default"); return; }
+  say("unknown command: " + word);
+}
+
+void bleServe() {
+  BleLine l;
+  while (xQueueReceive(bleQueue, &l, 0) == pdTRUE) {
+    if (!bleTrusted) continue;   // only a trusted phone is heard
+    if (l.settings) handleSettingsLine(String(l.s)); else handleCommand(String(l.s));
+  }
+  bleTick();
+}
+
+
+// ---------------------------------------------------------------- hand mode: one tail, one track
+// The track runs from 1 o'clock round by 6 o'clock to 11 o'clock. With the 154, seen from 6 o'clock facing
+// the head, r moves the tail to your right and l to your left. At 6 o'clock the tail that is out goes home and
+// the other one comes out to take over. The app sends a place on the track instead, and the box goes there.
+void letGoHeld() { if (heldTail) { heldTail->servo->release(); heldTail = nullptr; } }
+
+void hideActive(int stepDelay) {
+  letGoHeld();
+  if (active) { lightsOff(); moveTail(*active, active->home, stepDelay); active = nullptr; }
+  appTarget = -1;
+}
+
+void startHand(bool fromApp) {
+  handFromApp = fromApp;
+  if (fromApp) lastAppAt = millis();
+  if (hand) return;
+  hand = true; everHand = true; handTick = millis();
+  ownBeforeHand = own;
+  lightsOff();
+  active = !isHome(R) ? &R : (!isHome(L) ? &L : nullptr);   // a tail already out stays the one you drive
+  if (active) lightsRun(*active);
+  say(String("hand mode: ") + minutesUp(budgetMs) + " minutes left");
+}
+
+void endHand(bool budgetUsed, const char *why) {
+  if (!hand) return;
+  hand = false; lastHandEnd = millis(); appTarget = -1;
+  hideActive(cVHome);   // also lets go of a held servo
+  say(why);
+  if (budgetUsed) {
+    locked = true; lockUntil = millis() + REST_MS();
+    setOwn(RESTING, "hand budget used: the box rests before it plays again");
+  } else if (ownBeforeHand == PLAYING) {
+    setOwn(RESTING, "its own session was used, resting");   // no fresh session straight after hand mode
+  } else {
+    own = ownBeforeHand;   // a rest goes on where it was; a waiting box waits again
+  }
+}
+
+void handTickBudget() {
+  unsigned long now = millis();
+  if (hand) {
+    unsigned long used = now - handTick; handTick = now;
+    budgetMs = used >= budgetMs ? 0 : budgetMs - used;
+    if (budgetMs == 0) endHand(true, "hand mode time used, the tail hides");
+    return;
+  }
+  if (locked && after(lockUntil)) { locked = false; budgetMs = HAND_MS(); say("hand mode open again"); }
+  else if (!locked && budgetMs < HAND_MS() && everHand && now - lastHandEnd >= REST_MS()) budgetMs = HAND_MS();
+}
+
+// Both tails home: the first press picks the tail. l brings the right one out, r the left one.
+void bringOut(Tail &t) {
+  active = &t;
+  lightsRun(t);
+  moveTail(t, &t == &R ? R.outLo : L.outHi, 12);
+}
+
+void handMove(int arg) {
+  int step = -arg * cHStep;   // r (+1) turns the tail anticlockwise, toward your right
+  if (!active) { bringOut(step > 0 ? R : L); return; }
+  int target = active->arm + step;
+  if (active == &R && target > R.hi) {          // past 6 o'clock: the left tail takes over
+    moveTail(R, R.home, cVHome);
+    active = &L; lightsRun(L); moveTail(L, L.lo, 10);
+    return;
+  }
+  if (active == &L && target < L.lo) {          // the other way round
+    moveTail(L, L.home, cVHome);
+    active = &R; lightsRun(R); moveTail(R, R.hi, 10);
+    return;
+  }
+  // With the 154 a tail never goes back into its burrow by itself: h hides it.
+  target = (active == &R) ? constrain(target, R.peekLo, R.hi) : constrain(target, L.lo, L.peekHi);
+  moveTail(*active, target, 10);
+}
+
+// The app's drive (v0.9.1, Julien 15.11: smooth, not tuck-tuck): one degree every cVHand ms toward where
+// the finger is, the servo kept powered between steps, so the move is one fluid glide and a new place
+// takes over at once. The servo is let go once the tail has stood still for 300 ms.
+void driveStep() {
+  unsigned long now = millis();
+  if (appTarget < 0) {
+    if (heldTail && now - driveStillSince > 300) letGoHeld();
+    return;
+  }
+  Tail *want = appTarget <= 180 ? &R : &L;
+  if (active && active != want) { letGoHeld(); lightsOff(); moveTail(*active, active->home, cVHome); active = nullptr; }
+  if (!active) { active = want; lightsRun(*want); }
+  int goal = constrain(appTarget, want->lo, want->hi);
+  if (want->arm == goal) {
+    appTarget = -1; driveStillSince = now;
+    if (isHome(*want)) { lightsOff(); active = nullptr; letGoHeld(); }
+    return;
+  }
+  if ((long)(now - driveNext) < 0) return;
+  driveNext = now + cVHand;
+  want->arm += (goal > want->arm) ? 1 : -1;
+  want->servo->write(servoFor(*want, want->arm));
+  heldTail = want;
+  driveQuietUntil = now + 300;   // our own motor shakes the saddle: not a swat
+}
+
+void handWiggle() {
+  if (!active) bringOut(R);
+  int at = active->arm;
+  for (int i = 0; i < 2; i++) { moveTail(*active, at + 6, 4); moveTail(*active, at - 6, 4); }
+  moveTail(*active, at, 4);
+}
+
+void handle(const RxItem &it) {
+  EkLinkPacket p;
+  if (!ekLinkDecode(it.data, it.len, p)) return;            // not ours: ignored, never answered
+  unsigned long now = millis();
+
+  bool fromPeer = it.typed || (paired && memcmp(it.mac, peerMac, 6) == 0);
+  if (!fromPeer) {
+    if (p.type == EK_LINK_HELLO && windowOpen) { pairWith(it, p.seq); return; }
+    if (p.type == EK_LINK_HELLO) answer(it, p.seq, EK_LINK_NOT_PAIRED, false);
+    return;
+  }
+  if (!it.typed && !hand && own == WAITING && !windowOpen && !HEAR_WHILE_WAITING) return;  // asleep
+
+  EkLinkSeq &seq = it.typed ? typedSeq : radioSeq;
+  if (p.type == EK_LINK_HELLO) seq.reset();
+  if (!seq.accept(p.seq, now)) return;                       // a repeat acts once
+  watch.heard(now);
+
+  bool beat = p.type == EK_LINK_HEARTBEAT || p.type == EK_LINK_HELLO;
+  if (!after(swatHoldUntil) && !beat && p.type != EK_LINK_STOP && p.type != EK_LINK_HIDE) {
+    answer(it, p.seq, EK_LINK_SWAT, false); return;
+  }
+  switch (p.type) {
+    case EK_LINK_HELLO:
+    case EK_LINK_HEARTBEAT:
+      answer(it, p.seq, after(swatHoldUntil) ? EK_LINK_OK : EK_LINK_SWAT, true);
+      break;
+    case EK_LINK_MOVE:
+    case EK_LINK_WIGGLE:
+      if (locked) { answer(it, p.seq, EK_LINK_SESSION_OVER, false); break; }
+      if (budgetMs == 0) { answer(it, p.seq, EK_LINK_SESSION_OVER, false); break; }
+      startHand(false);
+      if (p.type == EK_LINK_MOVE) handMove(p.arg); else handWiggle();
+      answer(it, p.seq, EK_LINK_OK, false);
+      break;
+    case EK_LINK_HIDE:
+      if (hand) hideActive(cVHome);
+      else { moveTail(R, R.home, cVHome); moveTail(L, L.home, cVHome); }
+      answer(it, p.seq, EK_LINK_OK, false);
+      break;
+    case EK_LINK_STOP:
+      if (hand) endHand(false, "stop from the 154, the tail hides");
+      else { moveTail(R, R.home, cVHome); moveTail(L, L.home, cVHome); }
+      answer(it, p.seq, EK_LINK_STOPPED, false);
+      break;
+    default:
+      break;
+  }
+}
+
+// ---------------------------------------------------------------- the serial test and BOOT
+void typed(uint8_t type, int16_t arg) {
+  uint8_t buf[EK_LINK_LEN];
+  EkLinkPacket p; p.type = type; p.seq = ++typedSeqNo; p.arg = arg;
+  ekLinkEncode(p, buf, sizeof buf);
+  uint8_t none[6] = {0};
+  queueItem(none, buf, EK_LINK_LEN, true);
+}
+
+void readSerial() {
+  if (!Serial.available()) return;
+  String c = Serial.readStringUntil('\n'); c.trim(); c.toLowerCase();
+  if (c == "test") {
+    testOn = !testOn;
+    Serial.println(testOn ? "test on: you are the 154. l and r move the tail along the slit, w wiggles, h hides, s stops, test again ends"
+                          : "test off: the pretend 154 is gone");
+    if (testOn) typed(EK_LINK_HELLO, 0);
+    return;
+  }
+  if (c == "pair") { openWindow(); return; }
+  if (c == "clear") { forgetPeer(); return; }
+  if (c == "?") {
+    Serial.printf("mode %s, budget %u min, %s, %s, right tail at %d, left tail at %d\n", ekLinkModeText(mode()), minutesUp(budgetMs),
+                  locked ? "hand mode closed" : "hand mode open", paired ? "paired" : "not paired", R.arm, L.arm);
+    return;
+  }
+  if (!testOn) { if (c.length()) Serial.println("type test first, or ? for the state"); return; }
+  if (c == "l") typed(EK_LINK_MOVE, -1);
+  else if (c == "r") typed(EK_LINK_MOVE, 1);
+  else if (c == "w") typed(EK_LINK_WIGGLE, 0);
+  else if (c == "h") typed(EK_LINK_HIDE, 0);
+  else if (c == "s") { for (int i = 0; i < EK_LINK_STOP_REPEAT; i++) { uint8_t b[EK_LINK_LEN]; EkLinkPacket p; p.type = EK_LINK_STOP; p.seq = typedSeqNo + 1; ekLinkEncode(p, b, sizeof b); uint8_t none[6] = {0}; queueItem(none, b, EK_LINK_LEN, true); } typedSeqNo++; }
+}
+
+unsigned long bootDownAt = 0;
+bool bootSaid = false;
+void readBoot() {
+  bool down = digitalRead(PIN_BOOT) == LOW;
+  unsigned long now = millis();
+  if (down && bootDownAt == 0) { bootDownAt = now; bootSaid = false; }
+  if (down && !bootSaid && now - bootDownAt >= EK_LINK_BOX_CLEAR_HOLD_S * 1000UL) { bootSaid = true; forgetPeer(); forgetPhones(); }
+  if (!down && bootDownAt) {
+    unsigned long held = now - bootDownAt; bootDownAt = 0;
+    if (held >= EK_LINK_BOX_PAIR_HOLD_S * 1000UL && held < EK_LINK_BOX_CLEAR_HOLD_S * 1000UL) openWindow();
+    else if (held >= 50 && held < EK_LINK_BOX_PAIR_HOLD_S * 1000UL) {
+      phoneWindowUntil = now + PHONE_WINDOW_MS;
+      leds.fill(leds.Color(0, 0, 60)); leds.show(); delay(300); lightsOff();   // a blue blink
+      say("a new phone can connect for 2 minutes");
+    }
+  }
+}
+
+// Everything that must keep running while a tail is busy or the box waits
+bool pump() {
+  readSerial();
+  readBoot();
+  if (testOn && after(lastTypedBeat + EK_LINK_HEARTBEAT_MS)) { lastTypedBeat = millis(); typed(EK_LINK_HEARTBEAT, 0); }
+  RxItem it;
+  while (xQueueReceive(rxQueue, &it, 0) == pdTRUE) handle(it);
+  bleServe();
+  if (windowOpen && after(windowUntil)) closeWindow("pairing window closed");
+  if (hand && handFromApp && (!bleConnected || millis() - lastAppAt > 3000)) endHand(false, "no word from the app for 3 seconds, the tail hides");
+  if (hand && !handFromApp && watch.lost(millis())) endHand(false, "no word from the 154 for 3 seconds, the tail hides");
+  if (hand && swatted && !after(driveQuietUntil)) swatted = false;   // the app drive's own motor, not a cat
+  if (hand && swatted) {
+    say("swat in hand mode, the tail hides");
+    hideActive(2);
+    swatHoldUntil = millis() + 4000;
+  }
+  handTickBudget();
+  return hand;
+}
+
+// Wait, but stop early on a swat or when hand mode takes over. True means: stop the turn.
+void lookForCats() {
+  if (after(settleUntil) && digitalRead(PIN_PIR) == HIGH) lastMotionAt = millis();
+}
+bool catNear() { return lastMotionAt && millis() - lastMotionAt < NEAR_MS(); }
+
+bool waitOrStop(unsigned long ms) {
+  unsigned long start = millis();
+  while (millis() - start < ms) {
+    lookForCats();
+    lightTick();
+    if (pump()) return true;
+    if (swatted || abortTurn) return true;
+    delay(10);
+  }
+  return false;
+}
+
+// ---------------------------------------------------------------- playing on its own
+void retreat(Tail &t) {
+  say(String("swat, the ") + t.name + " tail dashes home");
+  lightsOff();
+  moveTail(t, t.home, 2);
+  waitOrStop(random(3000, 6000));   // stay hidden, as if scared
+}
+
+// One playful move while the tail is out. True means: stop (a swat, or hand mode took over).
+bool playMove(Tail &t) {
+  switch (random(5)) {
+    case 0:                                        // a twitch, two quick flicks
+    case 1: {
+      int at = t.arm;
+      moveTail(t, at + random(-cTwitch, cTwitch + 1), 3);
+      if (waitOrStop(random(150, 400))) return true;
+      moveTail(t, at + random(-cTwitch, cTwitch + 1), 3);
+      break;
+    }
+    case 2:                                        // slide to another spot along the slit
+      moveTail(t, random(t.outLo, t.outHi + 1), cVSlide);
+      break;
+    case 3:                                        // freeze, like prey that thinks it is unseen
+      if (waitOrStop(random(800, 2500))) return true;
+      break;
+    case 4: {                                      // tease: duck back to the edge, then out again
+      int at = t.arm;
+      moveTail(t, (&t == &R) ? R.peekHi : L.peekLo, 5);
+      if (waitOrStop(random(400, 1200))) return true;
+      moveTail(t, at, 6);
+      break;
+    }
+  }
+  return waitOrStop(random(300, 1200));
+}
+
+void peek() {
+  Tail &t = nextRight ? R : L;
+  nextRight = !nextRight;                        // next time, the other tail: the cat goes round the ring
+  say(String("the ") + t.name + " tail plays" + (catNear() ? ", a cat is near" : ""));
+  lightsRun(t);                                  // the lights run toward the side that plays, the whole turn
+  if (waitOrStop(1100)) { if (!hand) lightsOff(); return; }
+
+  moveTail(t, random(t.peekLo, t.peekHi + 1), cVPeek);   // a quick look from the edge of the slit
+  if (waitOrStop(random(300, 900))) { if (!hand) retreat(t); return; }
+
+  moveTail(t, random(t.outLo, t.outHi + 1), cVOut);      // then out, well within reach of a paw
+  int moves = random(cMvMin, cMvMax + 1) + (catNear() ? random(cExMin, cExMax + 1) : 0);   // a cat near: a longer turn
+  for (int i = 0; i < moves; i++) {
+    if (playMove(t)) { if (!hand) retreat(t); return; }
+  }
+  moveTail(t, t.home, cVHome);                   // slip back into the burrow
+  lightsOff();
+}
+
+// ---------------------------------------------------------------- setup and loop
+void setup() {
+  Serial.begin(115200);
+  pinMode(PIN_PIR, INPUT);
+  pinMode(PIN_SWAT, INPUT);
+  pinMode(PIN_BOOT, INPUT_PULLUP);
+  attachInterrupt(digitalPinToInterrupt(PIN_SWAT), onSwat, CHANGE);
+  leds.begin(); lightsOff();
+  prefs.begin("cattoy", false);
+  loadSettings();                                // every setting, as last saved from the app
+  budgetMs = HAND_MS();
+  servoR.setPeriodHertz(50);
+  servoL.setPeriodHertz(50);
+  // Each servo is attached once and keeps its own channel. (Attaching and detaching by turns let the
+  // right servo hear the left one's pulses: found on the bench, 12.11.)
+  for (Tail *t : {&R, &L}) {                     // one at a time: both tails into their burrows
+    t->servo->attach(t->pin, 500, 2400);
+    t->servo->write(servoFor(*t, t->home));
+    delay(600);
+    t->servo->release();
+    t->arm = t->home;
+  }
+  randomSeed(esp_random());
+  rxQueue = xQueueCreate(16, sizeof(RxItem));
+
+  // The radio for the 154: ESP-NOW on channel 1, no Wi-Fi network ever
+  WiFi.mode(WIFI_STA);
+  WiFi.disconnect();
+  esp_wifi_set_channel(EK_LINK_CHANNEL, WIFI_SECOND_CHAN_NONE);
+  if (esp_now_init() != ESP_OK) Serial.println("radio failed to start: the 154 cannot drive, the box still plays");
+  esp_now_set_pmk(EK_LINK_PMK);
+  esp_now_register_recv_cb(onRecv);
+
+  if (prefs.getBytesLength("peer") == 6 && prefs.getBytesLength("key") == EK_LINK_KEY_LEN) {
+    prefs.getBytes("peer", peerMac, 6); prefs.getBytes("key", peerKey, EK_LINK_KEY_LEN);
+    paired = setPeer(peerMac, true, peerKey);
+  }
+
+  // Bluetooth for TheCatToyControlCenter
+  startBle();
+
+  Serial.printf("two-tail peek-a-boo box v%s, radio link %s, %s, Bluetooth name %s\n", FW_VERSION, EK_LINK_VERSION,
+                paired ? "paired with a 154" : "not paired with a 154", BLE_NAME);
+  Serial.printf("trims: right %d, left %d. A new phone can connect for the next 2 minutes.\n", cRTrim, cLTrim);
+  if (!paired) openWindow();   // a box with no 154 opens its window by itself
+
+  settleUntil = millis() + cSettle * 1000UL;
+  swatted = false;
+  Serial.println("motion sensor settling");
+}
+
+void loop() {
+  pump();
+  abortTurn = false;   // a command handled here, between turns, has nothing to cut short
+  lightTick();
+  if (hand) { if (handFromApp) driveStep(); delay(1); return; }
+  unsigned long now = millis();
+  switch (own) {
+    case WAITING:
+      if (playedMs && now - ownSince >= REST_MS()) playedMs = 0;     // a long sleep counts as a rest
+      lookForCats();
+      if (catNear()) setOwn(PLAYING, "a cat is near, play starts");   // a tail comes out at once
+      break;
+    case PLAYING:
+      lookForCats();
+      if (playedMs + (now - ownSince) >= SESSION_MS()) { setOwn(RESTING, "session over, resting"); break; }
+      if (now - lastMotionAt > NOCAT_MS()) { setOwn(WAITING, "no cat for a while, back to sleep"); break; }
+      if (after(nextPeekAt)) {
+        peek();
+        if (hand) break;
+        nextPeekAt = millis() + (catNear() ? random(cPnMin, cPnMax + 1) : random(cPqMin, cPqMax + 1));
+        swatted = false;
+      }
+      break;
+    case RESTING:
+      if (!locked && now - ownSince > REST_MS()) setOwn(WAITING, "sleeping, waiting for a cat");
+      if (locked && after(lockUntil)) setOwn(WAITING, "sleeping, waiting for a cat");
+      break;
+  }
+  delay(10);
+}
+</script>
+<script type="text/plain" id="src-eklink">
+// ek_link.h: the radio link between the E!nkster 154 (the Cl!cker tile, cat toy mode)
+// and the peek-a-boo box. Owner: the firmware chat. The cat toy chat proposes changes.
+// Version 1.1.2, 15 October 2026. 1.1.2: words only, the budget in every answer.
+// 1.1.1: words only, the hand budget (Julien, 15.10).
+// 1.1.0: mode 4 "waiting" and the "no answer" sentence.
+//
+// Both firmwares compile this same file, so the two sides cannot drift.
+// Pure C++ with no library: the packet, the codes, the timings, and three small helpers
+// (encode and decode, the sequence filter, the heartbeat watch). The radio calls
+// themselves (ESP-NOW) stay in each firmware.
+//
+// What it rests on: ESP-NOW, Espressif's direct radio between ESP32 boards, in the
+// ESP32 Arduino core. Credit it in both firmwares and in the bible.
+//
+// Rules that hold for all of it:
+//   - The box enforces every cat rule (speed, travel, 20 minutes, rest). The 154 only asks and shows.
+//   - No key and no board address ever goes into a journal line or onto a screen.
+//
+// Written by Julien and Claude the AI
+#pragma once
+#include <stdint.h>
+#include <stddef.h>
+#include <string.h>
+
+#define EK_LINK_VERSION "1.1.2"
+
+// ======================================================================== radio
+#define EK_LINK_CHANNEL      1      // fixed. The box never uses Wi-Fi; the 154 turns its Wi-Fi off and moves here.
+#define EK_LINK_PROTO        1      // byte 2 of every packet. Another value: ignored, never answered.
+
+// The primary key of ESP-NOW (PMK) is the same on every board and is public here. It protects
+// nothing on its own: the secret is the local key (LMK) the box makes at pairing, one per pair.
+static const uint8_t EK_LINK_PMK[16] = { 'E','!','n','k','s','t','e','r','-','l','i','n','k','-','v','1' };
+
+// ======================================================================== timings
+#define EK_LINK_HEARTBEAT_MS     1000   // the 154 sends a heartbeat every second while the cat toy mode is open
+#define EK_LINK_TIMEOUT_MS       3000   // the box: no packet for this long, the lure hides and the box goes back to its own mode
+#define EK_LINK_STOP_REPEAT      3      // stop is sent this many times with one seq; it acts once
+#define EK_LINK_IDLE_SLEEP_S     60     // the 154: no press for this long closes the mode and sleeps
+#define EK_LINK_HAND_MIN         20     // a budget of 20 minutes that counts only while hand mode runs;
+                                        // a session cut short keeps the rest (Julien, 15.10)
+#define EK_LINK_REST_AFTER_MIN   25     // once the budget is used up, the box rests 25 minutes; the budget
+                                        // refills after them, or after any 25 minutes with no hand mode
+#define EK_LINK_PAIR_WINDOW_S    30     // the box's pairing window
+#define EK_LINK_BOX_PAIR_HOLD_S  5      // the box: BOOT held 5 s opens the window
+#define EK_LINK_BOX_CLEAR_HOLD_S 10     // the box: BOOT held 10 s clears the pairing
+// The 154's stop key: BOOT, GPIO 0, while the cat toy mode is open (MARK everywhere else).
+
+// ======================================================================== the packet
+// Every packet is 12 bytes, little endian:
+//   0-1  magic     "EK"
+//   2    proto     EK_LINK_PROTO
+//   3    type      EkLinkType
+//   4-5  seq       counts up; an answer carries the seq it answers
+//   6-7  arg       move: -1 or +1; answer: EkLinkCode; other types: 0
+//   8    minutes   in any answer, what is left of the 20-minute budget, whatever the mode;
+//                  with code 2 only, the minutes until hand mode opens again. 0 in other packets
+//   9    mode      answer only: EkLinkMode; 0 otherwise
+//   10-11 reserved zero
+// One exception: "hello back" is 28 bytes, the 12 above followed by the box's 16-byte local key.
+// The board address is never in a packet: ESP-NOW hands it to the receiver with each packet.
+#define EK_LINK_LEN       12
+#define EK_LINK_PAIR_LEN  28
+#define EK_LINK_KEY_LEN   16
+
+enum EkLinkType : uint8_t {
+  EK_LINK_HELLO      = 1,   // 154 to box: pairing (broadcast, unencrypted), then a link check (encrypted)
+  EK_LINK_HELLO_BACK = 2,   // box to 154: pairing answer, carries the key
+  EK_LINK_MOVE       = 3,   // 154 to box: one step, arg -1 or +1
+  EK_LINK_WIGGLE     = 4,   // 154 to box: a short pattern the box knows
+  EK_LINK_HIDE       = 5,   // 154 to box: the lure goes back into the box
+  EK_LINK_STOP       = 6,   // 154 to box: everything stops at once
+  EK_LINK_HEARTBEAT  = 7,   // 154 to box: every second while the mode is open
+  EK_LINK_ANSWER     = 8,   // box to 154: the answer to one packet
+};
+
+enum EkLinkCode : uint8_t {   // the box's answer (the cat toy chat, 15.10)
+  EK_LINK_OK          = 0,
+  EK_LINK_NOT_PAIRED  = 1,
+  EK_LINK_SESSION_OVER = 2,   // the 20-minute budget is used up; 'minutes' says when hand mode opens again
+  EK_LINK_SWAT        = 3,    // hidden by a swat
+  EK_LINK_STOPPED     = 4,
+};
+
+enum EkLinkMode : uint8_t {   // confirmed by the cat toy chat, 15.10
+  EK_LINK_MODE_PLAYING = 0,   // playing on its own
+  EK_LINK_MODE_RESTING = 1,
+  EK_LINK_MODE_HAND    = 2,
+  EK_LINK_MODE_PAIRING = 3,
+  EK_LINK_MODE_WAITING = 4,   // its own mode, no cat in sight (asleep until the motion sensor sees one)
+};
+
+struct EkLinkPacket {
+  uint8_t  type = 0;
+  uint16_t seq = 0;
+  int16_t  arg = 0;
+  uint8_t  minutes = 0;
+  uint8_t  mode = 0;
+};
+
+static inline size_t ekLinkEncode(const EkLinkPacket &p, uint8_t *out, size_t n) {
+  if (n < EK_LINK_LEN) return 0;
+  uint16_t a = (uint16_t)p.arg;
+  out[0] = 'E'; out[1] = 'K'; out[2] = EK_LINK_PROTO; out[3] = p.type;
+  out[4] = (uint8_t)(p.seq & 0xFF); out[5] = (uint8_t)(p.seq >> 8);
+  out[6] = (uint8_t)(a & 0xFF);     out[7] = (uint8_t)(a >> 8);
+  out[8] = p.type == EK_LINK_ANSWER ? p.minutes : 0;
+  out[9] = p.type == EK_LINK_ANSWER ? p.mode : 0;
+  out[10] = 0; out[11] = 0;
+  return EK_LINK_LEN;
+}
+
+// The box's pairing answer: the packet, then the key.
+static inline size_t ekLinkEncodeHelloBack(uint16_t seq, const uint8_t key[EK_LINK_KEY_LEN], uint8_t *out, size_t n) {
+  if (n < EK_LINK_PAIR_LEN) return 0;
+  EkLinkPacket p; p.type = EK_LINK_HELLO_BACK; p.seq = seq;
+  ekLinkEncode(p, out, n);
+  memcpy(out + EK_LINK_LEN, key, EK_LINK_KEY_LEN);
+  return EK_LINK_PAIR_LEN;
+}
+
+// false: not ours, another protocol version, a wrong length, an unknown type, or a move other than -1 or +1.
+// 'key' receives the key of a hello back when it is not NULL.
+static inline bool ekLinkDecode(const uint8_t *in, size_t n, EkLinkPacket &p, uint8_t *key = NULL) {
+  if (n < EK_LINK_LEN || in[0] != 'E' || in[1] != 'K' || in[2] != EK_LINK_PROTO) return false;
+  uint8_t t = in[3];
+  if (t < EK_LINK_HELLO || t > EK_LINK_ANSWER) return false;
+  if (t == EK_LINK_HELLO_BACK ? n != EK_LINK_PAIR_LEN : n != EK_LINK_LEN) return false;
+  p = EkLinkPacket();
+  p.type = t;
+  p.seq = (uint16_t)(in[4] | (in[5] << 8));
+  p.arg = (int16_t)(uint16_t)(in[6] | (in[7] << 8));
+  if (t == EK_LINK_ANSWER) { p.minutes = in[8]; p.mode = in[9]; }
+  if (t == EK_LINK_MOVE && p.arg != 1 && p.arg != -1) return false;
+  if (t == EK_LINK_HELLO_BACK && key) memcpy(key, in + EK_LINK_LEN, EK_LINK_KEY_LEN);
+  return true;
+}
+
+// ======================================================================== sequence filter
+// Acts on each seq once: a repeated stop, or a packet the radio delivered twice, is dropped.
+// After a silence longer than the timeout, any seq is taken again, so a 154 that restarted
+// (and counts from 0 again) is heard at once. A hello also resets it.
+struct EkLinkSeq {
+  bool have = false;
+  uint16_t last = 0;
+  uint32_t atMs = 0;
+  bool accept(uint16_t seq, uint32_t nowMs) {
+    bool fresh = !have || (uint32_t)(nowMs - atMs) > EK_LINK_TIMEOUT_MS || (int16_t)(seq - last) > 0;
+    if (fresh) { have = true; last = seq; atMs = nowMs; }
+    else if (seq == last) atMs = nowMs;     // a repeat still shows the 154 is there
+    return fresh;
+  }
+  void reset() { have = false; }
+};
+
+// ======================================================================== heartbeat watch (the box)
+// heard() on every packet from the paired 154; lost() true means: hide the lure, back to the box's own mode.
+struct EkLinkWatch {
+  bool live = false;
+  uint32_t atMs = 0;
+  void heard(uint32_t nowMs) { live = true; atMs = nowMs; }
+  bool lost(uint32_t nowMs) {
+    if (live && (uint32_t)(nowMs - atMs) > EK_LINK_TIMEOUT_MS) { live = false; return true; }
+    return false;
+  }
+};
+
+// ======================================================================== words for the 154's screen
+// Short enough for the 200 px screen. French for the school build; other languages come with the language release.
+static inline const char *ekLinkCodeText(uint8_t c, bool fr = false) {
+  switch (c) {
+    case EK_LINK_OK:           return "ok";
+    case EK_LINK_NOT_PAIRED:   return fr ? "non appair\xC3\xA9" : "not paired";
+    case EK_LINK_SESSION_OVER: return fr ? "s\xC3\xA9" "ance finie" : "session over";
+    case EK_LINK_SWAT:         return fr ? "cach\xC3\xA9\xC2\xA0" ": coup de patte" : "hidden: a swat";
+    case EK_LINK_STOPPED:      return fr ? "arr\xC3\xAAt\xC3\xA9" : "stopped";
+    default:                   return "?";
+  }
+}
+static inline const char *ekLinkModeText(uint8_t m, bool fr = false) {
+  switch (m) {
+    case EK_LINK_MODE_PLAYING: return fr ? "joue" : "playing";
+    case EK_LINK_MODE_RESTING: return fr ? "repos" : "resting";
+    case EK_LINK_MODE_HAND:    return fr ? "main" : "hand";
+    case EK_LINK_MODE_PAIRING: return fr ? "appairage" : "pairing";
+    case EK_LINK_MODE_WAITING: return fr ? "attente" : "waiting";
+    default:                   return "?";
+  }
+}
+
+// When the box does not answer. A sleeping box cannot hear the 154; a wave wakes it through its
+// motion sensor (Julien, 15.10, choice a). Two lines on the 200 px screen.
+static inline const char *ekLinkNoAnswerText(bool fr = false) {
+  return fr ? "pas de r\xC3\xA9ponse\xC2\xA0" ": la bo\xC3\xAEte dort, agitez la main devant elle"
+            : "no answer: the box is asleep, wave in front of it";
+}
+
+// ======================================================================== settings names (the 154)
+// In the shared namespace "einkster", 15 characters at most. Personal: never in the journal.
+#define EK_SET_CT_PEER "ctPeer"   // the box's address, 6 bytes
+#define EK_SET_CT_KEY  "ctKey"    // the local key, 16 bytes
+</script>
+<script>
+const PRINTS = [
+  ['Ring, right half','ring-right','bottom flange down','152 × 151 × 60',58],
+  ['Ring, left half','ring-left','bottom flange down','151 × 152 × 60',57],
+  ['Side frame, right','side-frame-right','outer face down','60 × 162 × 17',47],
+  ['Side frame, left','side-frame-left','outer face down','60 × 162 × 17',47],
+  ['Front frame','front-frame','face down','175 × 60 × 10',24],
+  ['Back frame','back-frame','face down','175 × 60 × 15',32],
+  ['Floor spoke, right corner','spoke-floor-corner-right','flange down','86 × 60 × 20',6],
+  ['Floor spoke, left corner','spoke-floor-corner-left','flange down','86 × 60 × 20',6],
+  ['Floor spoke, 6 o\'clock','spoke-floor-6','flange down','15 × 94 × 20',7],
+  ['Top spoke, right corner','spoke-top-corner-right','flange down','86 × 60 × 15',7],
+  ['Top spoke, left corner','spoke-top-corner-left','flange down','86 × 60 × 15',7],
+  ['Top spoke, 6 o\'clock','spoke-top-6','flange down','15 × 94 × 15',7],
+  ['Middle pillar and floor hub','middle-pillar','standing, hub down','50 × 50 × 53',13],
+  ['Top hub (the cap)','top-hub','top face down','50 × 50 × 12',12],
+  ['Servo saddle','servo-saddle','flat','48 × 67 × 20',15],
+  ['Motion sensor riser','pir-riser','flat side down','31 × 31 × 10','≤ 9']
+];
+const printsHTML = `<div class="scroll"><table class="prints"><thead><tr><th>Part</th><th>Lay it</th><th>Size, mm</th><th>≈ g</th></tr></thead><tbody>${PRINTS.map(([n,f,o,s,g]) => `<tr><td><a href="stl/cat-toy-v20_${f}_PLA.stl" download>${n}</a></td><td>${o}</td><td class="n">${s.replace(/ × /g,"×")}</td><td class="n">${g}</td></tr>`).join('')}</tbody></table></div><p class="mono">16 parts, about 350 g of PLA. Each name above downloads its STL file.</p>`;
+
+const TOYS = [{
+  id: 'peekaboo',
+  name: 'Toy 1 · Peek-a-boo box',
+  blurb: 'A box with two secrets. A cat walks up, the box wakes, the lights run across, and a wool felt tail sneaks out of the slit. The moment a paw lands, it darts back into its burrow. Then the other tail tries its luck on the far side. Here you build the skeleton, the brain and the wiring, one small win at a time. This is toy one, with room for the next ones.',
+  nets: [
+    {id:'r5',  name:'5 V',          color:'--w-5v',   why:'The strong supply. It comes straight from the USB plug. The two servos, the light bar and the motion sensor take their power here, because motors need more than the 3.3 V side can give. The capacitor sits across this line.'},
+    {id:'rg',  name:'Ground',       color:'--w-gnd',  why:'The way back. Electricity only flows in a loop, so every part needs a wire back to GND. All grounds must be joined, or the signals mean nothing to each other.'},
+    {id:'r3',  name:'3.3 V',        color:'--w-3v3',  why:'The gentle supply the board makes for itself. The swat sensor runs from here, so it answers at 3.3 V, the highest the board\'s GP pins should ever see.'},
+    {id:'servoR',name:'Right servo', color:'--w-servo',why:'GP5 sends short pulses to the right tail\'s servo, 50 times a second. The length of each pulse tells the servo which angle to hold.'},
+    {id:'servoL',name:'Left servo',  color:'--w-servo2',why:'GP6 does the same for the left tail\'s servo. Only one of the two ever moves at a time, so the power bank never feeds two motors at once.'},
+    {id:'pir', name:'Motion signal',color:'--w-pir',  why:'The motion sensor pulls this wire high while it sees a warm body moving. It runs on 5 V but answers at 3.3 V, so GP4 is safe. The box wakes up, nothing more.'},
+    {id:'swat',name:'Swat signal',  color:'--w-swat', why:'The vibration sensor sits on the servo saddle. A swat on a tail travels down the arm into it and flips this wire. GP2 notices the flip, and the tail dashes home.'},
+    {id:'leds',name:'Light data',   color:'--w-led',  why:'One wire carries the colour for all 8 lights. Each light keeps the first colour it hears and passes the rest along. It must go into the pin marked DI, never DO.'}
+  ],
+  boardPins: [['5V',70,'r5'],['GND',120,'rg'],['3V3',170,'r3'],['GP1',250,'leds'],['GP2',310,'swat'],['GP4',370,'pir'],['GP5',430,'servoR'],['GP6',490,'servoL']],
+  wiringParts: [
+    {name:'Capacitor', y:36,  pins:[['+ long leg','r5'],['− stripe','rg']]},
+    {name:'Servo R',   y:122, pins:[['signal, orange','servoR'],['+ red','r5'],['− brown','rg']]},
+    {name:'Servo L',   y:230, pins:[['signal, orange','servoL'],['+ red','r5'],['− brown','rg']]},
+    {name:'Motion',    y:338, pins:[['VCC','r5'],['OUT','pir'],['GND','rg']]},
+    {name:'Swat',      y:446, pins:[['VCC','r3'],['DO','swat'],['GND','rg']]},
+    {name:'Light bar', y:554, pins:[['4-7VDC','r5'],['DI','leds'],['GND','rg']]}
+  ],
+  steps: [
+    {id:'safety', t:'Safety first', needs:[], time:'10 min',
+     do:['Young maker? An adult stays next to you for every step with the soldering iron, the heat inserts and the glue gun.','Work on a ceramic tile or an old baking tray.','Open a window. Solder smoke and hot plastic fumes are not for breathing in.','Cats out of the room and the door closed until the iron and the glue gun are cold again.','The cutter cuts away from your hand, along the steel ruler.','The power bank holds a lithium battery. Never crush, pierce or bend it, keep it off the hot tile, and charge it where you can see it.','Hand mode: whoever holds the E!nkster 154 watches the cats the whole time. Feathers only then.'],
+     why:'The tip of a soldering iron runs at about 350 °C and hot glue at about 190 °C. The tile takes drips and a hot tool without burning.',
+     check:'An adult is there if you need one, the iron has a stand on the tile and nothing that can melt is within reach.'},
+    {id:'legs', t:'Give the board its legs', needs:['For this toy|Board kit','Soldering|Soldering iron','Soldering|Solder wire'], time:'30 min',
+     do:['Look at your board first. If two rows of pins already stick out under it, they are soldered for you: Waveshare sells the Zero that way as the -M version. Then skip the soldering lines below and tick Done.','Break two pieces of 9 pins off the header strip.','Push them into the breadboard, long side down, one on each side of the centre groove, so the board\'s two rows of holes drop onto them.','Lay the board on top. Set the iron to 350 °C and fit the widest tip.','Touch the tip to a pin and its gold pad together, count to two, feed solder until it forms a small shiny cone. Take away the solder first, then the iron.','Do one corner pin, check the board sits flat, then do the rest.'],
+     why:'The board arrives without legs. With pins it plugs into the breadboard, and every other connection in this build becomes push-in, so you can change your mind.',
+     check:'18 pins standing straight, each in a small shiny cone, and no solder joining two neighbours.',
+     hint:'A joint that looks like a ball sitting on the pad has not flowed. Reheat it for three seconds. For a bridge between two pins, wipe the tip clean and drag it between them.'},
+    {id:'hello', t:'Say hello to the board', needs:['For this toy|Board kit'], time:'20 min',
+     do:['Install the Arduino IDE.','In Boards Manager, install <b>esp32 by Espressif Systems</b>.','In Library Manager, install <b>ESP32Servo</b>, <b>Adafruit NeoPixel</b> and <b>NimBLE-Arduino</b> (by h2zero, for the Bluetooth remote).','Plug the board in with the USB-C cable.','In Tools, pick the board: <b>Waveshare ESP32-S3-Zero</b> if it is listed, otherwise <b>ESP32S3 Dev Module</b>. Set <b>USB CDC On Boot</b> to Enabled, then pick the port.'],
+     why:'A sketch is the program. The IDE turns it into something the chip understands and sends it down the cable.',
+     check:'A port shows up in Tools when the board is plugged in, and disappears when you unplug it.',
+     hint:'No port? Try another cable, many USB cables only carry power. Upload fails? Hold BOOT, tap RESET, let go of BOOT, then upload again.'},
+    {id:'meet', t:'Read the breadboard', needs:['For this toy|Board kit'], time:'10 min',
+     do:['Lay the breadboard with a long side toward you. A groove runs along the middle.','Look at one short row of 5 holes, on one side of the groove. Inside, a metal clip joins those 5 holes. Anything pushed into the same row of 5 is connected. The groove keeps the two sides apart, which is why the board sits across it.','Along the long edges run the rails, marked with a red and a blue stripe. Every hole along one stripe is joined. In this build red carries 5 V and blue the ground. Breadboards differ: on some, the red line is the inner one, on others the outer one. Go by the printed stripes, not by where they sit.','A jumper is a wire with a pin or a socket at each end. Push it straight in until it stops, and pull it out by its plastic end, never by the wire.'],
+     why:'The breadboard lets you build the whole circuit without solder, and change it any time. The one rule to remember: same row of 5, same wire.',
+     check:'You can point at a row of 5, at a red rail and at a blue rail, and say which holes are joined.',
+     hint:'Long breadboards like yours (163 mm) often split their rails in the middle: look for a gap in the stripe. If there is one, a short jumper bridges the two halves.'},
+    {id:'rails', t:'Lay the power rails', needs:['For this toy|Board kit','For this toy|Capacitor 470 µF'], time:'10 min',
+     do:['Unplug the USB cable. Always wire with the power off.','Jumper from <b>5V</b> to the red rail. Jumper from <b>GND</b> to the blue rail.','Jumper from <b>3V3</b> to the red rail on the other side of the breadboard, and join the two blue rails with one more jumper.','Put the capacitor across the 5 V rail: long leg in red, striped side in blue.'],
+     why:'A rail is a shared line. Everything that needs 5 V takes it from the red line. The capacitor is a tiny reservoir: when a servo jerks it gulps current, and the capacitor fills the dip so the board does not restart.',
+     check:'The stripe on the capacitor faces the blue rail. Backwards, a capacitor can pop.',
+     hint:'If the far half of a rail seems dead, it is split in the middle. Bridge the gap with a jumper.'},
+    {id:'servos', t:'Wire the two servos', needs:['For this toy|Board kit','For this toy|Micro servos, 180°'], time:'15 min',
+     do:['Unplug the USB cable.','Put a strip of tape on each servo and write <b>R</b> on one and <b>L</b> on the other. R moves the right tail, L the left one, from now to the end.','Each servo has one plug with three wires: brown is ground, red is 5 V, orange (yellow on some servos) is the signal.','Push three jumpers into servo R\'s plug: brown to the blue rail, red to the 5 V rail, orange to <b>GP5</b>.','The same for servo L, except its orange goes to <b>GP6</b>.','No horns yet. They go on at the end, when the servos sit in the skeleton.'],
+     why:'Each servo needs power, ground and its own signal pin. Both take power from the 5 V rail, but only one ever moves at a time.',
+     check:'Two plugs, six jumpers. Both red wires on the 5 V rail, never on 3.3 V. Orange R on GP5, orange L on GP6.'},
+    {id:'bench', t:'First twitch: the bench test', needs:['For this toy|Board kit','For this toy|Micro servos, 180°'], time:'20 min',
+     do:['Plug the USB cable back in.','Open the Code tab, copy <b>Bench test</b>, paste it into a new sketch in the IDE and upload it with the arrow button.','Open the Serial Monitor (the magnifier at the top right). At its bottom, set <b>115200 baud</b> and <b>New Line</b>.','Type <b>c</b> and press Enter. Both servos turn to 90 and stop.','Type <b>r</b>, then <b>++</b> a few times: servo R turns a little each time. Type <b>l</b> and do the same with servo L.','Lost? Type <b>?</b>: it lists the commands and says where each servo is.'],
+     why:'A servo is a motor that turns to the number it hears, from 0 to 180, and holds it. Nothing moves by itself in this sketch. Every move is one you typed, so you see what each number does.',
+     check:'Each servo turns when you talk to it, and only that one. The monitor names the servo, its number, and the clock position its arm will point to.',
+     hint:'The monitor stays empty? Check 115200 and the port. A servo that only buzzes, or a board that restarts when it moves: check the capacitor and that the red wire is on 5 V.'},
+    {id:'eyes', t:'Give it eyes', needs:['For this toy|Mini motion sensor','For this toy|Jumper wires, 20 cm'], time:'10 min',
+     do:['Use the <b>mini</b> motion sensor, the small one with a dome of about 10 mm. The kit\'s bigger sensor, with two orange screws, stays in the box.','Unplug the USB cable.','Motion sensor <b>VCC</b> to the <b>5 V</b> rail, <b>GND</b> to the blue rail, <b>OUT</b> to <b>GP4</b>. Use the long jumpers: in the box it sits on the top, near the hub.','Plug back in, wait a full minute with your hands away, then wave.'],
+     why:'A PIR sensor notices warmth that moves. It answers on one wire: high while it sees movement, low when the room is still. It only wakes the box. It never follows a cat.',
+     check:'The bench test prints "motion: yes" when you wave, and "motion: no" a few seconds after you stop.',
+     hint:'It needs about a minute after power-on before it makes sense. Nothing at all? Check that OUT goes to GP4 and VCC to the 5 V rail: a swapped pair is the usual culprit.'},
+    {id:'touch', t:'Give it a sense of touch', needs:['For this toy|Board kit','For this toy|Vibration sensor'], time:'10 min',
+     do:['Unplug the USB cable.','Swat sensor <b>VCC</b> to the <b>3.3 V</b> rail, <b>GND</b> to the blue rail, <b>DO</b> to <b>GP2</b>.','Plug back in and tap the table next to it.'],
+     why:'Inside the small can is a spring that rattles when it gets a knock. In the box it sits on the servo saddle, because a swat lands on a tail and travels down the arm into the saddle. The blue screw sets how hard the knock must be.',
+     check:'The bench test prints "swat!" when you tap, and a light on the module flickers.',
+     hint:'Too jumpy or too deaf? Turn the blue screw a little with the small screwdriver and tap again. Swats while a servo moves are ignored on purpose: the motor shakes it too.'},
+    {id:'lure', t:'Light the lure', needs:['For this toy|Board kit'], time:'10 min',
+     do:['Use the end of the bar with the pins. Turn it over: they read <b>GND, 4-7VDC, DI, GND</b>.','<b>4-7VDC</b> to the 5 V rail, <b>DI</b> to <b>GP1</b>, one <b>GND</b> to the blue rail. The second GND can stay free.','The other end, marked DO, is for chaining a second bar. Leave it alone.','Type <b>lights</b> in the bench test.'],
+     why:'Each of the 8 lights has its own tiny chip. One data wire tells every light its colour, one after the other. Light 0 is the one next to the wires. In the box that end points west, to the left tail\'s side, so a run from left to right announces the right tail, and right to left the left one.',
+     check:'Light 0, next to the wires, glows alone first. Then a run goes from the wired end to the far end, and back the other way.',
+     hint:'For steadier colours, put one of the kit\'s 330 Ω resistors between GP1 and DI instead of a plain jumper. Still dark, or the wrong colours? First check DI. If it still flickers, move the bar\'s power wire from 5 V to 3.3 V. It gets dimmer and steadier.'},
+    {id:'print', t:'Print the skeleton', needs:['For the skeleton|PLA filament'], time:'print time',
+     do:['Download the 16 parts from the list below. Each one is an STL file, a 3D shape your slicer reads.','Slice every part in PLA with supports <b>off</b>, laid the way the list says. They all fit the A1 mini.','The riser is the small round seat for the motion sensor. The ring halves print with thin ribs across the slit, and the frames have ribs in their slots and notches. They only hold things up while printing. Snip the ribs flush with the side cutters, push the slot ribs and pins out with the small flat screwdriver.','File the slit\'s lips smooth.'],
+     extra: printsHTML,
+     why:'The skeleton carries every load: the servos, the power bank, a cat landing on top. The cardboard is only its skin. Holes printed lying down have a pointed top, so they close without support. Screws and inserts sit in them like in round holes.',
+     check:'16 parts, every rib gone, and a finger run along the slit lips finds no ridge for a claw to catch.'},
+    {id:'inserts', t:'Press the heat inserts', needs:['For the skeleton|Heat inserts M4','For the skeleton|Heat inserts M3','Tools for the skeleton|Heat insert tip'], time:'45 min',
+     do:['Fit the insert tip on the soldering iron and set it a little above your PLA printing temperature, about 220 °C.','Every insert hole has a small funnel at its mouth. Stand the insert in it, straight.','Rest the hot tip in the insert and let it sink under its own weight, with almost no push. Stop when its top is flush with the plastic.','Lift the iron straight up. If the insert leaned, reheat it and straighten it at once, before the plastic cools.','First practise on one spare hole. Then do all of them: <b>20 M4</b> (6 mm long) and <b>18 M3</b> (4 mm long), in the places listed below.'],
+     extra:'<ul class="places"><li><b>M4, 20:</b> ring corner pillars from the front face (4), ring corner pillars\' inner face for the corner spokes (4), 6 o\'clock pillar, right half (3), side frames\' front post pads (4), back frame rails (4), middle pillar top (1).</li><li><b>M3, 18:</b> floor hub (3), top hub (3), 6 o\'clock pillar, 2 in each half (4), 6 o\'clock floor spoke boss (1), servo saddle pad for the swat sensor (1), for the top cardboard (6: the ring\'s top flange at 3 and 9 o\'clock, and the top of each side frame\'s front and back post).</li></ul><p>An insert always goes in the part that stays put: the hub, the pillar, the boss, the post.</p>',
+     why:'A screw driven straight into PLA wears its thread out. A brass insert melted in gives a metal thread you can undo again and again, and you will, for the top and the back.',
+     check:'Every insert flush and straight, and a screw turns in by hand for the first turns.',
+     hint:'An insert went in crooked or too deep? Reheat it, pull it out with pliers while it is hot, let the plastic cool, and try again.'},
+    {id:'saddle', t:'Servos into the saddle', needs:['For this toy|Micro servos, 180°'], time:'15 min',
+     do:['The servo\'s cable leaves at its shaft end, so it goes out through the notch at the head end of its pocket. Its plug is too big for the notch: with a pin or a small screwdriver, lift the little tab over each of the plug\'s three pins and slide the pins out. Thread the wires through the notch, then push each pin back into the plug, in the same order as before: brown, red, orange.','Drop each servo into its pocket in the saddle, shaft toward the head, its cable out of the notch at the head end.','Servo R goes in the right pocket, servo L in the left, seen from above with the head away from you.','Two small screws from the servo bag per servo, through its tabs into the pilot holes. Snug, not tight.','Bench test again: type <b>c</b>. Both still turn.'],
+     why:'The saddle holds both motors in the middle of the ring, away from the walls, so their buzz stays away from the cats\' ears at the slit.',
+     check:'Both servos sit flat on their tab ledges, shafts toward the head, the plugs back in one piece in the right order, and both still answer the bench test.',
+     hint:'A servo that stopped answering after the plug went back together: check the order of the three wires against the other servo\'s plug.'},
+    {id:'frame', t:'Build the frame', needs:['For the skeleton|Socket screws M4','For the skeleton|Countersunk screws M3 × 6','For the skeleton|Socket screws M3','Tools for the skeleton|Hex keys'], time:'40 min',
+     do:['Stand the side frames up, right and left. Fit the front frame between their front posts: <b>4 × M4 × 10</b>.','Each ring half: its corner pillar against a front post, <b>2 × M4 × 20</b> each, from inside the head.','The two ring halves meet at 6 o\'clock, tongue in groove: <b>3 × M4 × 12</b> across the pillar, left half into right half.','Floor spokes: each corner spoke to its corner pillar\'s tab (<b>M4 × 10</b>), the 6 o\'clock spoke to its pillar (<b>2 × M3 × 8</b>).','The middle pillar down onto the three floor spoke flanges, then <b>M3 × 6 countersunk</b> from below through each flange into the hub. Their heads sit flush, so the toy stands flat.'],
+     why:'The keyhole shape gets its strength from the ring and the head locking together. Every screw goes into an insert, so nothing here is glued and everything comes apart again.',
+     check:'The frame stands flat without rocking, and the ring is round where its halves meet at 6 o\'clock.',
+     hint:'The M4 screws take the 3 mm hex key, the M3 socket screws 2.5 mm, the countersunk M3 2 mm. Snug every screw, then stop: an insert in PLA does not need force.'},
+    {id:'core', t:'Saddle, swat sensor and top', needs:['For the skeleton|Socket screws M3','For the skeleton|Countersunk screws M3 × 6','For the skeleton|Socket screws M4'], time:'30 min',
+     do:['Slide the saddle down the middle pillar onto the 6 o\'clock spoke boss: <b>1 × M3 × 8</b>.','Lead the servo cables out of their notches, past the hub, under the front frame through its notch, into the head.','The swat sensor onto the saddle pad: <b>1 × M3 × 6</b>.','The top hub cap on the pillar: <b>1 × M4 × 10</b>, its head flush in the counterbore.','Top spokes: into the hub with <b>M3 × 6 countersunk</b> (flush under the cardboard), to the corner pillars with <b>M4 × 10</b>, to the 6 o\'clock pillar with <b>2 × M3 × 8</b>.'],
+     why:'The top spokes close the ring into a stiff wheel. The swat sensor sits on the saddle because that is where a swat on the tail ends up.',
+     check:'The two servo cables reach the breadboard in the head without pulling, and nothing sits in the arms\' way at slit height.'},
+    {id:'arms', t:'Fit the horns and the zip tie arms', needs:['For the cat side|Thick zip ties','For the cat side|Felt sheets','For the cat side|Velcro dots'], time:'45 min',
+     do:['Bench test running, type <b>c</b>. Both servos go to 90 and stay there.','Make each arm from a thick zip tie on a <b>single-arm horn</b> from the servo bag (the one with one long arm). Lay the tie flat along the horn, fix it through two of the horn\'s holes with a thin zip tie or a twist of wire, and add a dab of hot glue.','Cut the tie <b>100 mm</b> from the centre of the horn. File the cut end round: no sharp corner, ever.','Press the right horn onto servo R with its arm pointing toward about <b>4 o\'clock</b>, the left one onto servo L toward about <b>8 o\'clock</b>. The splines only let it sit in steps, so take the closest. Then the small horn screw.','Each tail: a felt sleeve over the last 15 mm of the arm, sticking out <b>15 mm</b> past the tip, held by a velcro dot inside. A tassel hanging from it may be 10 mm long at most.','Turn each arm gently by hand along its whole slit. Nothing may rub.'],
+     why:'The zip tie bends when a cat pins the tail, so the servo gears survive. The velcro is the weak link on purpose: a hard pull takes the felt off and the cat wins. A tail longer than 15 mm hits the head\'s wall in the burrow, and a tassel longer than 10 mm drags on the floor.',
+     check:'At 90, the right arm points at about 4 o\'clock and the left at about 8, and both move freely by hand.',
+     hint:'The horn screws are reached from above, with the top cardboard off, any time later. A zip tie that sags below the slit: pick a stiffer, thicker one, or glue it along the full length of the horn.'},
+    {id:'calib', t:'Find each servo\'s true number', needs:[], time:'15 min',
+     do:['Bench test running. Type <b>r</b>, then <b>ref</b>. Servo R goes to 110, which should point its arm straight at 3 o\'clock, parallel to the front frame.','Not quite? Nudge it with <b>+</b> and <b>-</b> until it is spot on, then write down the number the monitor shows.','Type <b>l</b>, then <b>ref</b>. Servo L goes to 70, for 9 o\'clock. Nudge, write it down.','Direction check: <b>+</b> should turn the tip toward the head. If it went toward 6 o\'clock instead, that servo is reversed.','Open the Box tab and type in both numbers, and tick reversed if needed. The toy\'s sketch in the Code tab picks them up by itself.'],
+     why:'The horn splines only let an arm sit in steps of about 15 degrees, so each arm points a little off. That small difference is the trim, measured once. The sketch adds it to every move, so the tails stop short of the pillars every time.',
+     check:'The Box tab shows your two numbers, and the toy\'s sketch in the Code tab shows TRIM_R and TRIM_L with your trims.'},
+    {id:'head', t:'Move the brain into the head', needs:['For this toy|Power bank'], time:'40 min',
+     do:['Unplug the USB cable.','The breadboard goes in the front of the head, the power bank behind it.','The motion sensor sits on its printed riser, on the top, a little toward the head from the hub. Glue the riser in place, then glue the sensor on it, dome up, and run its wires along a top spoke into the head. Its dome must see the room: if your top cardboard covers it, cut a hole for the dome.','The light bar under the top cardboard, about 60 mm south of the centre, lights down. Its wired end points west, to the left. Its wires run along the left corner top spoke into the head.','Tape every wire to a spoke, clear of the arms. Then bench test again: <b>c</b>, <b>lights</b>, a wave, a tap.'],
+     why:'Everything that costs money lives in the head or under the top. The cats only ever meet cardboard and felt.',
+     check:'Every check of the bench test still works with the parts in their places.'},
+    {id:'close', t:'Close it up', needs:['For the skeleton|Socket screws M4','For the skeleton|Socket screws M3','For the skeleton|Wide washers M3','For the skeleton|Cardboard'], time:'45 min',
+     do:['The back frame from outside: <b>4 × M4 × 20</b> through the back posts. The door slides into its rails.','Cardboard: trace the keyhole shape of the skeleton twice, one for the bottom and one for the top. Glue the bottom under the flanges.','Two side covers for the head, with holes for the 4 back frame screws.','The top stays removable: <b>6 × M3 × 8 with a wide washer</b> each. Mark the six holes from the inserts underneath.'],
+     why:'Undo six screws and the top comes off: that is how you reach the board\'s USB-C and BOOT key, the motion sensor and the swat sensor. To take the power bank out, unscrew the back frame (4 screws) and the whole back opens.',
+     check:'The top sits flat, the skin stops flush with the slit and never hangs over it.'},
+    {id:'upload', t:'Upload the two tails and watch them think', needs:['For this toy|Board kit'], time:'20 min',
+     do:['Open the Code tab and copy <b>Two-tail box</b> into a new sketch.','Open the menu at the right end of the IDE\'s tab bar, choose <b>New Tab</b>, name it <b>ek_link.h</b>, and paste the block of that name from the Code tab.','Upload, open the Serial Monitor at 115200, and wait a full minute while the motion sensor settles.','Wave at the sensor. Then tap the box while a tail is out.'],
+     why:'The sketch is a small state machine: sleeping, playing, resting. The motion sensor runs it: a cat near wakes it, keeps the turns coming every few seconds and makes them longer, and a minute with no cat puts it back to sleep. The tails take turns, so the cat goes round the ring, and the lights run toward the tail that plays, for its whole turn. After 10 minutes of play in all, it rests 25.',
+     check:'The monitor prints "a cat is near, play starts", then "the right tail plays": the lights run left to right, the tail peeks, comes well out, then twitches, slides, freezes and teases. Next time it is the left one. A tap prints "swat" and the tail dashes home. A minute with nobody moving: "no cat for a minute, back to sleep".',
+     hint:'Read the monitor\'s lines before changing any wire: they say which state the box is in. A tail that presses on a pillar at home: check your numbers in the Box tab.'},
+    {id:'nap', t:'The ten-minute nap test', needs:['For this toy|Power bank'], time:'15 min',
+     do:['Unplug from the computer and plug the board into the power bank.','Leave it alone for 10 minutes, then wave at the sensor.'],
+     why:'Many power banks switch themselves off when very little current is drawn. A sleeping box draws very little.',
+     check:'After 10 quiet minutes the box still wakes when you wave.',
+     hint:'If the bank switched off, use a holder for 4 AA rechargeable cells with a switch instead. Its red wire goes to the 5V pin, its black wire to GND.'},
+    {id:'judges', t:'Hand it to the judges', needs:['For the cat side|Felt sheets'], time:'ongoing',
+     do:['Watch a whole session before changing anything.','Change one number at a time in the block "How the box plays" at the top of the sketch: the pauses with a cat near and without, how long the box waits for a cat before it sleeps, how big a twitch is.','For nights alone, use wool felt tails only. Feathers are for play you are watching.','Cut a stack of spare tails.'],
+     why:'Prey that hides and comes back holds attention far longer than something that moves all the time. The freezes and the pauses do most of the work, and two burrows give the cat a reason to walk round.',
+     check:'A cat stalks the slit, pounces, then goes round to the other side to wait.'},
+    {id:'handtyped', t:'Hand mode, typed by hand', needs:['For this toy|Board kit'], time:'20 min',
+     do:['With <b>Two-tail box</b> uploaded, open the Serial Monitor at 115200 and wait for the minute of settling.','Type <b>test</b> and press Enter. Now you are the 154.','Picture yourself at 6 o\'clock, facing the head. <b>l</b> brings the right tail out and moves a tail to your left, <b>r</b> to your right. Keep going past 6 o\'clock: the tail that is out goes home and the other one takes over.','<b>w</b> wiggles it, <b>h</b> hides it, <b>s</b> stops. Type <b>?</b> any time to see the mode and the minutes left.','Tap the box while a tail is out, then press <b>r</b> again.'],
+     why:'Hand mode is a second way to play: a person moves one tail along the whole slit with an E!nkster 154. The box keeps every cat rule itself: the limits, the quiet speed, 20 minutes of driving, then 25 minutes of rest. Typing the commands checks all of it before any 154 is involved.',
+     check:'Each letter gets an answer such as "box answers: ok, mode hand, 19 min". After a tap, the tail hides and the next move answers "hidden: a swat". After s, both tails are home and the box answers "stopped".',
+     hint:'Nothing happens when you type? Set the Serial Monitor to New Line. In the first 30 seconds a box that never paired shows the mode "pairing": that is its window opening by itself. "radio failed to start" means hand mode is off, but the box still plays on its own.'},
+    {id:'drive154', t:'Drive it with an E!nkster 154', needs:['For hand mode|E!nkster 154'], time:'15 min',
+     do:['Your 154 needs the E!nkster firmware with the Cl!cker\'s cat toy mode. It comes last in the firmware\'s order of work, so this step waits until it is out.','Plug the power bank into the box first, then hold its <b>BOOT</b> key for 5 seconds. The lights glow purple: the pairing window is open for 30 seconds. A box that never paired opens it by itself when you plug it in. Holding BOOT while you plug in starts the board\'s flashing mode instead.','On the 154, open the Cl!cker, then its cat toy mode. It finds the box and pairs.','Wave in front of the box to wake it, then drive. BOOT on the 154 stops everything at once. Holding the box\'s BOOT for 10 seconds makes it forget its 154.'],
+     why:'The 154 only asks, the box decides. It keeps the tail inside its limits at quiet speed, and ends hand mode by itself after 20 minutes of driving, then rests 25 minutes. Feathers belong to hand mode only, because someone is holding the 154 and watching.',
+     check:'The 154 shows "hand" and the minutes left, and a tail moves when you press.',
+     hint:'The 154 says "no answer: the box is asleep"? A box waiting for a cat does not listen. Wave in front of it, then try again.'},
+    {id:'remote', t:'Drive it from TheCatToyControlCenter', needs:[], time:'10 min',
+     do:['Open <a href="https://thecattoycontrolcenter.netlify.app/">TheCatToyControlCenter</a> in Chrome on your Android phone.','Power the box on. For 2 minutes after power-on it lets a new phone in. Later, a short press on <b>BOOT</b> opens those 2 minutes again, with a blue blink.','Tap <b>Find a toy nearby</b> and choose <b>CatToy-PeekABoo</b>. Android asks once whether to pair: say yes.','<b>Drive</b>: drag along the ring and a tail follows your finger. <b>Play</b>: start, sleep or rest the box. <b>Settings</b>: every number the box plays by, saved on the box.'],
+     why:'The box remembers up to three phones. Every setting lives on the box, so it plays the same way whether the phone is near or not. Holding BOOT for 10 seconds makes it forget every phone, and its 154.',
+     check:'The Control Center shows the box\'s mode, and a tail moves when you drag.',
+     hint:'"The toy did not let this phone in"? The 2 minutes ran out: press BOOT briefly and connect again. No Bluetooth at all? It needs Chrome on Android or on a laptop. iPhones cannot do it yet.'}
+  ],
+  ideas: [
+    ['Voltage is push','It says how hard electricity is pushed. This build has two pushes: 5 V for muscle, 3.3 V for thinking.'],
+    ['Ground is the way back','Electricity flows in a loop. Every part needs a wire back to GND, and all grounds are joined.'],
+    ['A signal is a yes or a no','A signal wire is either high or low. The board reads sensors that way and talks to the servos that way.'],
+    ['Current is how much flows','A motor wants a lot, a sensor wants very little. That is why the servos share the strong supply with a capacitor, and only one moves at a time.']
+  ],
+  parts: [
+    ['ESP32-S3-Zero','The brain','A small computer that runs one program over and over. The pins are its fingers. Some give power (5V, 3V3, GND). The GP pins read or send signals, and must never see more than 3.3 V.'],
+    ['Two micro servos SG92R','The muscles','Motors that turn to an angle between 0° and 180° and hold it, one per tail. Brown is ground, red is 5 V, orange or yellow is the signal: GP5 for the right tail, GP6 for the left.'],
+    ['Mini PIR motion sensor','The eyes','Notices warm bodies that move, a cat or a hand. It sits on a printed riser on the top, a little toward the head from the hub. Its one output wire goes high, at 3.3 V, while it sees movement. A cat near keeps the play going. It cannot tell where the cat is, so the tails never follow anyone.'],
+    ['SW-420 vibration sensor','The sense of touch','A spring in a can that rattles when it gets a knock. It sits on the servo saddle, where a swat on a tail ends up. A screw sets how sensitive it is.'],
+    ['WS2812 light bar','The lure','Eight coloured lights with a chip each, all driven by one data wire into DI. The lights run toward the tail that plays, for its whole turn: left to right for the right tail, right to left for the left.'],
+    ['Capacitor, 470 µF','The reservoir','Stores a little electricity and gives it back in an instant. It has a direction: the stripe marks the ground side.'],
+    ['Breadboard','The workbench','A board of holes for building without solder. Holes in a short row of five are joined. The long lines at the edges are the rails.'],
+    ['Jumper wires','The roads','Short wires with pins or sockets. Keep to a colour code and the build stays readable: red for 5 V, black for ground.'],
+    ['Power bank','The battery','Gives 5 V through the USB-C plug. It lies at the back of the head, and its weight keeps the box from sliding when it gets swatted.'],
+    ['PLA skeleton','The bones','16 printed parts that carry every load. Brass heat inserts give them metal threads, so the top and the back come off again and again. Cardboard is only the skin.'],
+    ['E!nkster 154','The hand remote, optional','A 1.54 inch e-paper board on the same chip family. With its cat toy mode it moves a tail over ESP-NOW, a direct radio between the two boards with no Wi-Fi network. The box obeys only the 154 it paired with.'],
+    ['Zip tie, felt, velcro','The part the cat meets','A thick zip tie is the arm, and it bends when a paw pins it. The felt sleeve is the tail. The velcro is the weak link, on purpose, so the tail comes off in a paw.']
+  ]
+}];
+const TOY = TOYS[0];
+
+/* ---------- small helpers ---------- */
+const $ = id => document.getElementById(id);
+const KEY = 'cat-toy-design.v1';
+let state = {done:{}, cal:{nR:110, nL:70, revR:false, revL:false}, tab:'build'};
+try { const s = JSON.parse(localStorage.getItem(KEY) || 'null'); if (s) state = Object.assign(state, s, {cal:Object.assign(state.cal, s.cal||{})}); } catch(e){}
+// v0.8.0: steps are kept by name, not by number. The first four steps of v0.7.0 carry over.
+if (!state.v8) {
+  const old = state.done || {}, keep = ['safety','legs','hello','rails'], done = {};
+  keep.forEach((k,i) => { if (old[i]) done[k] = true; });
+  state.done = done; state.v8 = true; delete state.box;
+}
+function save(){ try { localStorage.setItem(KEY, JSON.stringify(state)); } catch(e){} }
+const stepNo = id => TOY.steps.findIndex(s => s.id === id) + 1;
+
+$('toy-name').textContent = TOY.name;
+$('toy-blurb').textContent = TOY.blurb;
+
+/* ---------- tabs ---------- */
+const TABS = ['build','wiring','box','parts','code','kit'];
+function showTab(t, push){
+  if (!TABS.includes(t)) t = 'build';
+  TABS.forEach(x => { $('p-'+x).hidden = x !== t; $('t-'+x).setAttribute('aria-selected', x === t ? 'true' : 'false'); $('t-'+x).tabIndex = x === t ? 0 : -1; });
+  state.tab = t; save();
+  if (t === 'code') renderCode();
+  if (t !== 'box') stopPlay();
+  if (push) { try { history.replaceState(null,'','#'+t); } catch(e){} }
+}
+document.querySelector('.tabs').addEventListener('click', e => { const b = e.target.closest('button'); if (b) showTab(b.dataset.tab, true); });
+window.addEventListener('hashchange', () => { const h = location.hash.slice(1); if (!['about-app','credits','licence'].includes(h)) showTab(h); });
+document.querySelector('.tabs').addEventListener('keydown', e => {
+  const i = TABS.indexOf(state.tab); let n = -1;
+  if (e.key === 'ArrowRight' || e.key === 'PageDown') n = (i + 1) % TABS.length;
+  else if (e.key === 'ArrowLeft' || e.key === 'PageUp') n = (i - 1 + TABS.length) % TABS.length;
+  else if (e.key === 'Home') n = 0;
+  else if (e.key === 'End') n = TABS.length - 1;
+  if (n < 0) return;
+  e.preventDefault(); showTab(TABS[n], true); $('t-' + TABS[n]).focus();
+});
+document.addEventListener('keydown', e => {
+  if (e.key !== 'Escape') return;
+  const d = document.activeElement && document.activeElement.closest('details[open]');
+  if (d) { d.open = false; d.querySelector('summary').focus(); return; }
+  $('t-' + state.tab).focus();
+});
+document.querySelector('footer').addEventListener('click', e => { const a = e.target.closest('a[data-open]'); if (!a) return; e.preventDefault(); const d = $(a.dataset.open); d.open = true; d.scrollIntoView({behavior:'smooth', block:'start'}); });
+
+/* ---------- build steps ---------- */
+function waitsFor(s){ return (s.needs||[]).filter(k => { const it = ITEMS.find(x => x.key === k); return it && ['buy','ordered'].includes(stOf(it)); }).map(k => k.split('|')[1]); }
+function renderSteps(){
+  const firstOpen = TOY.steps.findIndex(s => !state.done[s.id]);
+  $('steps').innerHTML = TOY.steps.map((s,i) => { const d = !!state.done[s.id], w = waitsFor(s); return `
+    <details class="step ${d?'done':''} ${w.length?'waits':''}" id="step-${s.id}" ${i===firstOpen?'open':''}>
+      <summary><span class="num">${d?'✓':i+1}</span><span class="st">${s.t}</span>${w.length&&!d?'<span class="wbadge">waits for parts</span>':''}<span class="time">${s.time}</span></summary>
+      <div class="body">
+        ${w.length&&!d?`<p class="waitnote">Still on its way: ${w.join(', ')}. Mark them arrived in the Kit tab and this step lights up. You can read it and tick it any time.</p>`:''}
+        <ol>${s.do.map(x=>`<li>${x}</li>`).join('')}</ol>
+        ${s.extra||''}
+        <dl class="kv"><dt>Why</dt><dd>${s.why}</dd><dt>You've got it when</dt><dd>${s.check}</dd></dl>
+        ${s.hint?`<details class="hint"><summary>Stuck? Open a hint</summary><p>${s.hint}</p></details>`:''}
+        <label class="tick"><input type="checkbox" data-id="${s.id}" ${d?'checked':''}> Done!</label>
+      </div>
+    </details>`; }).join('');
+  progress();
+}
+function progress(){
+  const n = TOY.steps.filter(s => state.done[s.id]).length;
+  $('bar').style.width = (100*n/TOY.steps.length)+'%';
+  $('count').textContent = n === TOY.steps.length ? 'Mission complete. The cats take it from here.' : n+' of '+TOY.steps.length+' done';
+  $('count').classList.toggle('cheer', n === TOY.steps.length);
+}
+$('steps').addEventListener('change', e => {
+  const id = e.target.dataset.id; if (!id) return;
+  state.done[id] = e.target.checked; save();
+  const i = TOY.steps.findIndex(s => s.id === id), d = $('step-'+id);
+  d.classList.toggle('done', e.target.checked);
+  d.querySelector('.num').textContent = e.target.checked ? '✓' : (i+1);
+  progress();
+  if (e.target.checked) { d.open = false; const nx = TOY.steps[i+1] && $('step-'+TOY.steps[i+1].id); if (nx) { nx.open = true; nx.scrollIntoView({block:'nearest'}); } }
+});
+
+/* ---------- wiring ---------- */
+const NET = Object.fromEntries(TOY.nets.map(n => [n.id, n]));
+let selNet = null;
+function renderWiring(){
+  const railX = {r5:132, rg:146, r3:160}, chanX = {leds:180, swat:192, pir:204, servoR:216, servoL:228};
+  const PX = 246, BX = 110;
+  const paths = {}; TOY.nets.forEach(n => paths[n.id] = {d:[], dots:[]});
+  const partPinY = (p,k) => p.y + 30 + k*22;
+  TOY.boardPins.forEach(([name,y,net]) => {
+    if (railX[net]) { paths[net].d.push(`M${BX} ${y}H${railX[net]}`); paths[net].dots.push([railX[net],y]); }
+  });
+  const ext = {r5:[1e9,0], rg:[1e9,0], r3:[1e9,0]};
+  TOY.boardPins.forEach(([n,y,net]) => { if (ext[net]) { ext[net][0]=Math.min(ext[net][0],y); ext[net][1]=Math.max(ext[net][1],y); } });
+  TOY.wiringParts.forEach(p => p.pins.forEach(([lbl,net],k) => {
+    const y = partPinY(p,k);
+    if (railX[net]) { paths[net].d.push(`M${railX[net]} ${y}H${PX}`); paths[net].dots.push([railX[net],y]); ext[net][0]=Math.min(ext[net][0],y); ext[net][1]=Math.max(ext[net][1],y); }
+    else { const by = TOY.boardPins.find(b => b[2]===net)[1]; paths[net].d.push(`M${BX} ${by}H${chanX[net]}V${y}H${PX}`); }
+  }));
+  Object.keys(railX).forEach(r => paths[r].d.push(`M${railX[r]} ${ext[r][0]}V${ext[r][1]}`));
+  let s = `<svg viewBox="0 0 380 670" role="img" aria-label="Wiring diagram for the two-tail peek-a-boo box"><g id="wires">`;
+  s += `<text class="ttl" x="14" y="26">ESP32-S3-Zero</text><rect class="box" x="14" y="40" width="96" height="520"/>`;
+  TOY.boardPins.forEach(([name,y]) => { s += `<rect class="pin" x="58" y="${y-12}" width="52" height="24"/><text class="lbl" x="84" y="${y+4.5}" text-anchor="middle">${name}</text>`; });
+  s += `<text class="lbl" x="22" y="550" style="fill:var(--ink-2)">USB-C</text>`;
+  TOY.wiringParts.forEach(p => {
+    const h = 30 + p.pins.length*22;
+    s += `<rect class="box" x="${PX}" y="${p.y}" width="122" height="${h}"/><text class="ttl" x="${PX+8}" y="${p.y+18}">${p.name}</text>`;
+    p.pins.forEach(([lbl],k) => { s += `<text class="lbl" x="${PX+10}" y="${partPinY(p,k)+4.5}">${lbl}</text>`; });
+  });
+  TOY.nets.forEach(n => {
+    const P = paths[n.id], d = P.d.join('');
+    s += `<g class="net" data-net="${n.id}" style="stroke:var(${n.color});fill:var(${n.color})"><path d="${d}"/><path class="hit" d="${d}"/>${P.dots.map(([x,y])=>`<circle cx="${x}" cy="${y}" r="4"/>`).join('')}</g>`;
+  });
+  s += `</g></svg>`;
+  $('diagram').innerHTML = s;
+  $('legend').innerHTML = TOY.nets.map(n => `<button data-net="${n.id}" aria-pressed="false"><i style="background:var(${n.color})"></i>${n.name}</button>`).join('');
+  const rows = [];
+  TOY.wiringParts.forEach(p => p.pins.forEach(([lbl,net]) => {
+    const to = {r5:'5 V rail', rg:'Ground rail', r3:'3.3 V rail'}[net] || ('Pin ' + TOY.boardPins.find(b => b[2]===net)[0]);
+    rows.push(`<tr><td>${p.name}</td><td class="n">${lbl}</td><td class="n">${to}</td></tr>`);
+  }));
+  $('wiretable').innerHTML = `<thead><tr><th>Part</th><th>Its pin</th><th>Goes to</th></tr></thead><tbody>
+    <tr><td>Board</td><td class="n">5V</td><td class="n">5 V rail</td></tr><tr><td>Board</td><td class="n">GND</td><td class="n">Ground rail</td></tr><tr><td>Board</td><td class="n">3V3</td><td class="n">3.3 V rail</td></tr>${rows.join('')}</tbody>`;
+  pickNet(null);
+}
+function pickNet(id){
+  selNet = id === selNet ? null : id;
+  const g = document.querySelector('#wires');
+  g.classList.toggle('dim', !!selNet);
+  g.querySelectorAll('.net').forEach(n => n.classList.toggle('on', n.dataset.net === selNet));
+  $('legend').querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.dataset.net === selNet ? 'true' : 'false'));
+  $('netinfo').innerHTML = selNet
+    ? `<span class="eyebrow">${NET[selNet].name}</span><p>${NET[selNet].why}</p>`
+    : `<span class="eyebrow">All wires</span><p>Eight connections in total: three supply lines shared by several parts, and five signal wires, one per part that talks to the board.</p>`;
+}
+$('diagram').addEventListener('click', e => { const n = e.target.closest('.net'); pickNet(n ? n.dataset.net : null); });
+$('legend').addEventListener('click', e => { const b = e.target.closest('button'); if (b) pickNet(b.dataset.net); });
+
+/* ---------- the ring: skeleton v20 seen from above ---------- */
+// Arm angles are clock angles: 0 is 12 o'clock (the head), clockwise seen from above.
+const SIDES = {
+  R: {name:'Right', shaft:[16,-37], middle:110, home:30, lo:30, hi:175, peek:[78,88], out:[90,175], ref:90, refClock:'3'},
+  L: {name:'Left',  shaft:[-16,-37], middle:250, home:330, lo:185, hi:330, peek:[272,282], out:[185,270], ref:270, refClock:'9'}
+};
+function cal(k){ // trim and direction from the numbers measured with the bench test
+  const rev = !!state.cal['rev'+k], n = +state.cal['n'+k], dir = rev ? -1 : 1, S = SIDES[k];
+  const expected = 90 + dir*(S.middle - S.ref);
+  return {dir, trim: n - expected, n};
+}
+const servoFor = (k, a) => { const c = cal(k); return Math.max(0, Math.min(180, 90 + c.dir*(SIDES[k].middle - a) + c.trim)); };
+function zoneOf(k, a){
+  const m = k === 'R' ? a : 360 - a;   // the left side mirrors the right
+  if (m < 76) return 'hidden, in its burrow';
+  if (m < 89) return 'peeking at the edge of the slit';
+  return 'out, a paw can reach it';
+}
+const arm = {R:30, L:330};
+let leds = [0,0,0,0,0,0,0,0];
+const RS = 1.4, W0 = 190, Y0 = 18, YT = 228;
+const P = (x,y) => [+(W0 + x*RS).toFixed(1), +(Y0 + (YT - y)*RS).toFixed(1)];
+const onClock = (deg, r, c=[0,0]) => [c[0] + r*Math.sin(deg*Math.PI/180), c[1] + r*Math.cos(deg*Math.PI/180)];
+function rect(x0,y0,x1,y1,attrs){ const [a,b] = P(x0,y1), [c,d] = P(x1,y0); return `<rect x="${a}" y="${b}" width="${(c-a).toFixed(1)}" height="${(d-b).toFixed(1)}" ${attrs}/>`; }
+function circ(x,y,r,attrs){ const [a,b] = P(x,y); return `<circle cx="${a}" cy="${b}" r="${(r*RS).toFixed(1)}" ${attrs}/>`; }
+function arcPath(from, to, r){ const [a,b] = P(...onClock(from,r)), [c,d] = P(...onClock(to,r)); return `M${a} ${b}A${(r*RS).toFixed(1)} ${(r*RS).toFixed(1)} 0 ${to-from>180?1:0} 1 ${c} ${d}`; }
+function line(p, q, attrs){ const [a,b] = P(...p), [c,d] = P(...q); return `<line x1="${a}" y1="${b}" x2="${c}" y2="${d}" ${attrs}/>`; }
+function txt(x,y,s,attrs=''){ const [a,b] = P(x,y); return `<text class="lbl" x="${a}" y="${b}" ${attrs}>${s}</text>`; }
+function drawArm(k){
+  const S = SIDES[k], a = arm[k], tip = onClock(a, 100, S.shaft), felt0 = onClock(a, 85, S.shaft), felt1 = onClock(a, 115, S.shaft);
+  return line(S.shaft, tip, 'stroke="var(--dark-part)" stroke-width="5" stroke-linecap="round"') +
+    line(felt0, felt1, 'stroke="var(--accent)" stroke-width="9" stroke-linecap="round"') +
+    circ(...S.shaft, 3, 'fill="#f6f3ea" stroke="var(--dark-part)" stroke-width="1.5"');
+}
+function renderRing(){
+  const h = Math.ceil(Y0 + (YT + 136)*RS + 8);
+  let s = `<svg viewBox="0 0 380 ${h}" role="img" aria-label="Top view of the skeleton: right arm at ${arm.R} degrees, left arm at ${arm.L} degrees">`;
+  // skin outline: the ring outside the head, then the head
+  const [hx0,hy0] = P(105,58.2), [hx1] = P(-105,58.2), [,hyb] = P(0,220);
+  s += `<path d="${arcPath(61,299,120)}L${hx1} ${hyb}L${hx0} ${hyb}Z" fill="var(--card-in)" stroke="var(--card-edge)" stroke-width="1.5"/>`;
+  s += `<path d="${arcPath(68,292,120)}" fill="none" stroke="var(--dark-part)" stroke-width="5"/>`;
+  s += `<path d="${arcPath(61,299,116)}" fill="none" stroke="var(--card-edge)" stroke-dasharray="3 3"/>`;
+  // electronics in the head
+  s += rect(-85,128,85,203,'fill="var(--dark-part)" opacity=".85"') + txt(0,162,'power bank','text-anchor="middle" style="fill:var(--card-in)"');
+  s += rect(-81.5,70,81.5,127,'fill="#f6f3ea" stroke="var(--card-edge)"') + txt(0,95,'breadboard','text-anchor="middle" style="fill:var(--dark-part)"');
+  // pillars, burrows, hub, servos, swat sensor
+  for (const sx of [1,-1]) {
+    s += rect(sx>0?91:-112,44,sx>0?112:-91,58,'fill="var(--card)" stroke="var(--card-edge)"');
+    s += circ(93*sx,46,11,'fill="none" stroke="var(--card-edge)" stroke-dasharray="3 2"');
+    s += rect(16*sx-6.25,-54,16*sx+6.25,-31,'fill="#6f8fd6"');
+  }
+  s += rect(-7,-118,7,-104,'fill="var(--card)" stroke="var(--card-edge)"');
+  s += circ(0,0,25,'fill="none" stroke="var(--card-edge)"') + rect(-6,-6,6,6,'fill="var(--card)" stroke="var(--card-edge)"');
+  s += rect(-6.5,-28,6.5,-8,'fill="#4fae66"');
+  // the light bar under the top, light 0 to the west
+  for (let i = 0; i < 8; i++) {
+    const x = -28 + i*7, v = leds[i];
+    s += rect(x+0.6,-63.5,x+6.4,-56.5,`fill="${v ? '#2466cf' : '#f6f3ea'}" fill-opacity="${v ? (0.25 + 0.75*v).toFixed(2) : 1}" stroke="var(--card-edge)" stroke-width=".8"`);
+  }
+  s += txt(-31,-68,'light 0','text-anchor="end" style="fill:var(--dark-part)"');
+  s += circ(0,0,11.5,'fill="none" stroke="var(--card-edge)" stroke-dasharray="2 2"');
+  s += drawArm('R') + drawArm('L');
+  s += txt(0,224,'12 · head, back','text-anchor="middle" style="fill:var(--ink-2)"');
+  s += txt(0,-133,'6','text-anchor="middle" style="fill:var(--ink-2)"');
+  s += txt(126,-4,'3') + txt(-126,-4,'9','text-anchor="end"');
+  s += `</svg>`;
+  $('ringview').innerHTML = s;
+}
+function activeSide(){ return arm.R !== SIDES.R.home ? 'R' : (arm.L !== SIDES.L.home ? 'L' : null); }
+function renderZone(){
+  const k = activeSide();
+  $('zone').textContent = k ? `${SIDES[k].name} tail · arm ${arm[k]}° · ${zoneOf(k, arm[k])} · servo ${servoFor(k, arm[k])}` : 'Both tails in their burrows';
+}
+function setTrack(v){
+  v = +v;
+  if (v <= 180) { arm.R = Math.max(30, Math.min(175, v)); arm.L = 330; }
+  else { arm.L = Math.max(185, Math.min(330, v)); arm.R = 30; }
+  $('o-track').textContent = v <= 180 ? 'right tail' : 'left tail';
+  renderRing(); renderZone();
+}
+$('bx-track').addEventListener('input', e => { stopPlay(); setTrack(e.target.value); });
+
+// "Play a peek": the same steps as the sketch, faster to watch
+let playToken = 0, nextRight = true;
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+function stopPlay(){ playToken++; leds = leds.map(() => 0); }
+async function moveTo(k, target, msPerDeg, tok){
+  while (arm[k] !== target) {
+    if (tok !== playToken) return false;
+    arm[k] += Math.sign(target - arm[k]) * Math.min(3, Math.abs(target - arm[k]));
+    renderRing(); renderZone();
+    await sleep(msPerDeg*3);
+  }
+  return tok === playToken;
+}
+async function sweepLeds(leftToRight, tok){
+  for (let pass = 0; pass < 2; pass++) for (let k = 0; k < 10; k++) {
+    if (tok !== playToken) return false;
+    leds = leds.map(() => 0);
+    for (let j = 0; j < 3; j++) { const i = k - j; if (i < 0 || i > 7) continue; leds[leftToRight ? i : 7 - i] = [1, .5, .25][j]; }
+    renderRing(); await sleep(55);
+  }
+  leds = leds.map(() => 0); renderRing();
+  return tok === playToken;
+}
+const rnd = (a,b) => a + Math.floor(Math.random()*(b - a + 1));
+async function playPeek(){
+  stopPlay(); const tok = playToken;
+  setTrack(30); arm.L = 330;
+  const k = nextRight ? 'R' : 'L', S = SIDES[k]; nextRight = !nextRight;
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) { arm[k] = k === 'R' ? 120 : 240; renderRing(); renderZone(); $('play-say').textContent = `${S.name} tail out. Reduced motion is on, so it jumps instead of creeping.`; return; }
+  $('play-say').textContent = `The lights run ${k === 'R' ? 'left to right' : 'right to left'}: the ${S.name.toLowerCase()} tail is about to play.`;
+  if (!await sweepLeds(k === 'R', tok)) return;
+  const twitch = async n => { const at = arm[k]; for (let i = 0; i < n; i++) { await sleep(rnd(300,900)); if (!await moveTo(k, Math.max(S.lo, Math.min(S.hi, at + rnd(-8,8))), 4, tok)) return false; } return tok === playToken; };
+  if (!await moveTo(k, rnd(...S.peek), 14, tok)) return;
+  if (!await twitch(rnd(1,3))) return;
+  if (!await moveTo(k, k === 'R' ? rnd(100,170) : rnd(190,260), 12, tok)) return;
+  if (!await twitch(rnd(2,4))) return;
+  await sleep(rnd(500,1200)); if (tok !== playToken) return;
+  if (!await moveTo(k, S.home, 3, tok)) return;
+  $('play-say').textContent = `Back in its burrow. Next time, the ${nextRight ? 'right' : 'left'} tail.`;
+}
+$('play').addEventListener('click', playPeek);
+
+function renderCal(){
+  $('cal').innerHTML = ['R','L'].map(k => { const S = SIDES[k], c = cal(k); return `
+    <div class="calrow">
+      <label for="cal-n${k}">${S.name} servo: the number when its arm points at ${S.refClock} o'clock</label>
+      <div class="q"><button class="btn" data-n="${k}" data-d="-1" aria-label="${S.name} number minus one">−</button><input type="number" id="cal-n${k}" min="0" max="180" step="1" value="${c.n}"><button class="btn" data-n="${k}" data-d="1" aria-label="${S.name} number plus one">+</button></div>
+      <label class="tick"><input type="checkbox" id="cal-rev${k}" ${state.cal['rev'+k]?'checked':''}> Reversed: a bigger number turns it toward 6 o'clock</label>
+      <p class="mono">Trim ${c.trim >= 0 ? '+' : ''}${c.trim}${c.trim === 0 && !state.cal['rev'+k] ? ' (as drawn, or not measured yet)' : ''}</p>
+    </div>`; }).join('');
+}
+function setCal(k, n){ state.cal['n'+k] = Math.max(0, Math.min(180, Math.round(+n || 0))); save(); renderCal(); renderZone(); renderRingTable(); $('cal-n'+k).focus(); }
+$('cal').addEventListener('click', e => { const b = e.target.closest('[data-n]'); if (b) setCal(b.dataset.n, state.cal['n'+b.dataset.n] + +b.dataset.d); });
+$('cal').addEventListener('change', e => {
+  const id = e.target.id;
+  if (id.startsWith('cal-rev')) { state.cal[id.slice(4)] = e.target.checked; save(); renderCal(); renderZone(); renderRingTable(); $(id).focus(); }
+  else if (id.startsWith('cal-n')) setCal(id.slice(5), e.target.value);
+});
+function renderRingTable(){
+  const row = (k, what, a0, a1) => `<tr><td>${SIDES[k].name}</td><td>${what}</td><td class="n">${a1===undefined?a0:a0+'–'+a1}°</td><td class="n">${a1===undefined?servoFor(k,a0):servoFor(k,a0)+'–'+servoFor(k,a1)}</td></tr>`;
+  $('ringtable').innerHTML = `<thead><tr><th>Tail</th><th>Where</th><th>Arm</th><th>Servo</th></tr></thead><tbody>
+    ${row('R','burrow, home',30)}${row('R','hidden',30,75)}${row('R','peek',78,88)}${row('R','out',90,175)}
+    ${row('L','burrow, home',330)}${row('L','hidden',285,330)}${row('L','peek',272,282)}${row('L','out',185,270)}</tbody>`;
+}
+
+/* ---------- parts ---------- */
+$('ideas').innerHTML = TOY.ideas.map(([t,p]) => `<div class="panel stack"><h3>${t}</h3><p>${p}</p></div>`).join('');
+$('parts').innerHTML = TOY.parts.map(([n,role,p]) => `<div class="part"><span class="role">${role}</span><h3>${n}</h3><p>${p}</p></div>`).join('');
+
+/* ---------- code ---------- */
+function sketches(){
+  const r = cal('R'), l = cal('L');
+  const toy = $('src-toy').textContent.trim().replace('__TRIM_R__', r.trim).replace('__TRIM_L__', l.trim).replace('__DIR_R__', r.dir).replace('__DIR_L__', l.dir);
+  return [['Bench test',`For steps ${stepNo('bench')} to ${stepNo('lure')}, then ${stepNo('saddle')}, ${stepNo('arms')}, ${stepNo('calib')} and ${stepNo('head')}. Both servos, the lights and both sensors, one typed command at a time.`, $('src-bench').textContent.trim()],
+    ['Two-tail box',`For step ${stepNo('upload')} on. The whole toy: on its own, with a 154, and with TheCatToyControlCenter over Bluetooth. Needs ek_link.h in a second tab and the NimBLE-Arduino library. Your trims from the Box tab are already in it.`, toy],
+    ['ek_link.h','The radio link, version 1.1.2, owned by the E!nkster firmware and copied here as it is. Paste it into a tab named ek_link.h.', $('src-eklink').textContent.trim()]];
+}
+function renderCode(){
+  const list = sketches();
+  $('codes').innerHTML = list.map(([n,sub],i) => `<div class="panel stack"><div class="codehead"><div><h3>${n}</h3><span class="mono">${sub}</span></div><button class="btn" data-copy="${i}">Copy</button></div><pre id="code-${i}" tabindex="0"></pre></div>`).join('');
+  list.forEach(([n,s,code],i) => $('code-'+i).textContent = code);
+}
+$('codes').addEventListener('click', e => {
+  const b = e.target.closest('[data-copy]'); if (!b) return;
+  const pre = $('code-'+b.dataset.copy);
+  const fallback = () => { const r = document.createRange(); r.selectNodeContents(pre); const s = getSelection(); s.removeAllRanges(); s.addRange(r); b.textContent = 'Selected, now copy'; };
+  try { navigator.clipboard.writeText(pre.textContent).then(() => { b.textContent = 'Copied'; setTimeout(() => b.textContent = 'Copy', 1600); }, fallback); } catch(err){ fallback(); }
+});
+
+/* ---------- kit ---------- */
+const KIT = [
+  ['For this toy', 'Electronics for the peek-a-boo box.', [
+    ['Board kit','ESP32-S3-Zero with light bar, breadboard and wires. It also holds extras this toy does not use: a bigger motion sensor, a small screen, buttons, a buzzer, LEDs and a knob.','Waveshare ESP32-S3-Zero Basic Kit',1],
+    ['Mini motion sensor','A mini PIR module with a dome of about 10 mm, three pins. It sits on the printed riser.','Mini PIR Bewegungssensor Modul',1],
+    ['Micro servos, 180°','Pack of 4 with a servo tester. The toy uses two, the other two are spares.','SG92R Micro Servo 180 Grad 4 Stück Servotester',1],
+    ['Vibration sensor','The swat sensor, three pins.','SW-420 Vibrationssensor Modul',1],
+    ['Capacitor 470 µF','Stops the board from restarting when a servo jerks.','Elektrolytkondensator 470µF 25V radial',1],
+    ['Jumper wires, 20 cm','Female to male and female to female, for the long runs from the top and the saddle to the head.','Jumper Kabel 20 cm female male female female',0],
+    ['Power bank','Any USB power bank with a cable to USB-C. The skeleton has room for one up to 170 × 75 × 20 mm.','Powerbank USB-C flach',1],
+    ['AA holder with switch','Only if the power bank switches itself off.','Batteriehalter 4x AA mit Schalter',0],
+    ['Rechargeable AA cells','Only with the AA holder. NiMH, 4 of them.','NiMH Akku AA 4 Stück',0]
+  ]],
+  ['For the skeleton', '15 printed parts, held together with brass inserts and screws.', [
+    ['PLA filament','About 350 g, any colour.','PLA Filament 1,75 mm',1],
+    ['Heat inserts M4','20 of them, 6 mm long, for holes of 5.6 mm.','Gewindeeinsätze M4 Einschmelzmuttern 6 mm',0],
+    ['Heat inserts M3','18 of them, 4 mm long.','Gewindeeinsätze M3 Einschmelzmuttern 4 mm',0],
+    ['Socket screws M4','Hex socket heads: 8 × 20 mm, 3 × 12 mm, 9 × 10 mm. An assortment box covers it.','Zylinderschrauben M4 Innensechskant DIN 912 Sortiment',0],
+    ['Countersunk screws M3 × 6','6 of them, hex socket, flat heads that sit flush.','Senkschrauben M3x6 Innensechskant DIN 7991',0],
+    ['Socket screws M3','Hex socket heads: 11 × 8 mm and 1 × 6 mm.','Zylinderschrauben M3 Innensechskant DIN 912 Sortiment',0],
+    ['Wide washers M3','6 of them, so the top\'s screws don\'t tear the cardboard.','Unterlegscheiben M3 groß DIN 9021',0],
+    ['Cardboard','For the skin: a clean delivery box is perfect.','Wellpappe Bogen',0]
+  ]],
+  ['Tools for the skeleton', '', [
+    ['Hex keys','2, 2.5 and 3 mm: 3 for the M4 screws, 2.5 for the M3 socket screws, 2 for the countersunk ones.','Innensechskantschlüssel Satz metrisch',0],
+    ['Heat insert tip','Goes on the soldering iron. Check it fits your iron before ordering.','Einschmelzspitze Gewindeeinsätze M3 M4 Lötkolben',0],
+    ['Side cutters','For the break-off ribs.','Seitenschneider klein',0],
+    ['Needle files','To smooth the slit lips and round the arm tips.','Nadelfeilen Set',0],
+    ['Small flat screwdriver','Pushes out the slot ribs, and turns the sensors\' screws.','Schlitzschraubendreher 3 mm',0],
+    ['Digital caliper','Optional: to measure the servos and the light bar.','Messschieber digital',0]
+  ]],
+  ['For the cat side', 'The parts the cats meet.', [
+    ['Thick zip ties','The two arms. About 7.6 mm wide and at least 20 cm long, plus a few thin ones to tie them on.','Kabelbinder 7,6 mm breit 200 mm',0],
+    ['Felt sheets','Tails. Pure wool felt, no plastic fleece.','Wollfilz 100% Schurwolle 3 mm',0],
+    ['Cotton bag','A small one for catnip, taken out after play.','Baumwollsäckchen klein',0],
+    ['Velcro dots','So the tail comes off in a paw.','Klettpunkte selbstklebend 20 mm',0]
+  ]],
+  ['Cutting', 'For clean cardboard work.', [
+    ['Cutting mat, green, A3','Self-healing, with a metric grid and angle lines. A2 if the table allows.','Schneidematte selbstheilend A3 grün',0],
+    ['Snap-off cutter 18 mm','Metal body with a screw lock. A fresh blade cuts better than pressing harder.','Cuttermesser 18 mm Metall Schraubarretierung',0],
+    ['Spare blades 18 mm','','Abbrechklingen 18 mm',0],
+    ['Precision cutter 9 mm','For slots and small holes.','Cuttermesser 9 mm',0],
+    ['Steel ruler 50 cm','Non-slip back, ideally with a finger guard.','Sicherheitslineal Stahl 50 cm rutschfest',0],
+    ['Metal set square','For right angles.','Anschlagwinkel Metall',0],
+    ['Bone folder','Scores fold lines so cardboard bends straight.','Falzbein',0]
+  ]],
+  ['Gluing', '', [
+    ['Hot glue gun','Step up from the cheap one. Look for a drip-stop nozzle in the listing.','Heißklebepistole 11 mm Tropfstopp',0],
+    ['Example model','Sturdy 11 mm gun. Its datasheet does not mention a drip stop.','Steinel Gluematic 3002',0],
+    ['Glue sticks 11 mm','Good sticks feed more cleanly.','Heißklebesticks 11 mm Steinel',0],
+    ['Silicone mat A4','Drips peel off it once cold.','Silikonmatte A4 hitzebeständig',0]
+  ]],
+  ['Soldering', '', [
+    ['Soldering iron','Small, cheap, for this winter. It also melts the heat inserts in.','Lötkolben akku USB-C einstellbar',1],
+    ['Solder wire','Lead-free with a flux core, thin.','Lötzinn bleifrei 0,8 mm Flussmittel',0],
+    ['Tip cleaner','Brass wool, no wet sponge needed.','Messingwolle Lötspitzenreiniger',0],
+    ['Ceramic tile','Work surface. Any spare tile or an old baking tray.','Fliese 30x30',0]
+  ]],
+  ['For hand mode', 'Optional: drive a tail yourself.', [
+    ['E!nkster 154','The 1.54 inch e-paper board that becomes the hand remote, with the E!nkster firmware and its cat toy mode.','Waveshare ESP32-S3 ePaper 1.54',0]
+  ]],
+  ['Storage', '', [
+    ['One box for all of it','So the corner packs away in a minute.','Aufbewahrungsbox mit Deckel 30 Liter',0]
+  ]]
+];
+const ST = [['buy','To buy'],['ordered','Ordered'],['arrived','Arrived'],['dismissed','Dismissed']];
+const ITEMS = [];
+KIT.forEach(([g,sub,items]) => items.forEach(([n,why,q,have]) => ITEMS.push({g,n,why,q,key:(g+'|'+n),def:have?'ordered':'buy'})));
+state.kit = state.kit || {};
+const stOf = it => state.kit[it.key] || it.def;
+function itemHTML(it, compact){
+  const s = stOf(it), id = 'q-' + ITEMS.indexOf(it);
+  return `<div class="kit s-${s}"><div class="kh"><h3>${it.n}</h3>${compact?`<span class="st">${it.g}</span>`:''}</div>
+  ${!compact && it.why ? `<p>${it.why}</p>` : ''}
+  ${!compact ? `<div class="q"><span class="qt" id="${id}" tabindex="0" aria-label="Search term for ${it.n}">${it.q}</span><button class="btn" data-q="${id}">Copy</button></div>` : ''}
+  <div class="seg" role="group" aria-label="Status of ${it.n}">${ST.map(([k,l]) => `<button data-key="${it.key}" data-st="${k}" aria-pressed="${s===k}">${s===k?'✓ ':''}${l}</button>`).join('')}</div></div>`;
+}
+function renderKit(){
+  const open = $('kit-done') ? $('kit-done').open : false;
+  const n = k => ITEMS.filter(it => stOf(it) === k).length;
+  const live = ITEMS.length - n('dismissed');
+  const pct = live ? Math.round(100 * n('arrived') / live) : 0;
+  let html = `<div class="panel stack"><div class="progress"><div class="bar"><i style="width:${pct}%"></i></div><span class="mono">${n('arrived')} of ${live} arrived</span></div>
+    <p class="mono">${n('buy')} to buy · ${n('ordered')} ordered · ${n('dismissed')} dismissed</p></div>`;
+  KIT.forEach(([g,sub]) => {
+    const act = ITEMS.filter(it => it.g === g && ['buy','ordered'].includes(stOf(it)));
+    if (!act.length) return;
+    html += `<div class="kitgroup"><h3>${g}</h3>${sub?`<p class="lede">${sub}</p>`:''}${act.map(it => itemHTML(it,false)).join('')}</div>`;
+  });
+  const done = ITEMS.filter(it => ['arrived','dismissed'].includes(stOf(it)));
+  html += `<details class="step" id="kit-done" ${open?'open':''}><summary><span class="num">${done.length}</span><span class="st">Arrived and dismissed</span></summary><div class="body">${done.length ? done.map(it => itemHTML(it,true)).join('') : '<p class="lede">Nothing here yet. Items move down here once they arrive or you drop them.</p>'}</div></details>`;
+  $('kit').innerHTML = html;
+}
+renderKit();
+$('kit').addEventListener('click', e => {
+  const sb = e.target.closest('[data-st]');
+  if (sb) { state.kit[sb.dataset.key] = sb.dataset.st; save(); renderKit(); renderSteps(); return; }
+  const b = e.target.closest('[data-q]'); if (!b) return;
+  const inp = $(b.dataset.q);
+  const done = t => { b.textContent = t; setTimeout(() => b.textContent = 'Copy', 1600); };
+  const fallback = () => { const r = document.createRange(); r.selectNodeContents(inp); const s = getSelection(); s.removeAllRanges(); s.addRange(r); done('Selected'); };
+  try { navigator.clipboard.writeText(inp.textContent).then(() => done('Copied'), fallback); } catch(err){ fallback(); }
+});
+
+/* ---------- start ---------- */
+renderSteps(); renderWiring(); renderCal(); renderRingTable();
+$('bx-track').value = 30; setTrack(30);
+showTab((['about-app','credits','licence'].includes(location.hash.slice(1)) ? '' : location.hash.slice(1)) || state.tab);
+</script>
+
+<script>
+if ('serviceWorker' in navigator) { window.addEventListener('load', () => { navigator.serviceWorker.register('sw.js').catch(() => {}); }); }
+</script>
+</body>
+</html>

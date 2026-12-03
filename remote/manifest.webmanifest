@@ -1,0 +1,15 @@
+{
+  "name": "TheCatToyControlCenter",
+  "short_name": "Cat toys",
+  "description": "Drive your cat toys by hand, start and stop their play, and change every setting, over Bluetooth.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#16332a",
+  "theme_color": "#16332a",
+  "icons": [
+    {"src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
+    {"src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"},
+    {"src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+  ]
+}
